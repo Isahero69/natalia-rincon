@@ -534,8 +534,8 @@ html.js .hopper { opacity: 0; }
 .contact :focus-visible { outline-color: var(--c-accent); }
 .contact__top { display: flex; justify-content: space-between; gap: 1rem; }
 .contact__title {
-  align-self: end; font-size: clamp(3.2rem, 0.5rem + 15vw, 20rem); font-weight: 800;
-  letter-spacing: -0.07em; line-height: 0.85; margin-left: -0.05em; padding-bottom: 0.12em;
+  align-self: end; font-size: clamp(3rem, 0.4rem + 12.4vw, 17rem); font-weight: 800;
+  letter-spacing: -0.07em; line-height: 0.92; margin-left: -0.05em; padding-bottom: 0.12em;
 }
 .contact__mail {
   display: inline-flex; align-items: baseline; gap: 0.4em; justify-self: start; flex-wrap: wrap;

@@ -22,7 +22,7 @@ window.SITE = {
     // TODO: pegar los enlaces reales (url vacía = la red no se muestra)
     { label: "behance", url: "" },
     { label: "instagram", url: "" },
-    { label: "linkedin", url: "" },
+    { label: "linkedin", url: "https://www.linkedin.com/in/laura-natalia-rinc%C3%B3n-sarmiento-420444167" },
   ],
 };
 
