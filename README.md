@@ -4,7 +4,7 @@ Portafolio web de **Natalia Rincón** (Laura Natalia Rincón Sarmiento), técnic
 Fondo blanco, tipografía gigante, ondas de fondo animadas, un único acento lila y una sección de
 programas donde Natalia "salta" de ícono en ícono mostrando para qué usa cada uno.
 
-**Sitio publicado:** https://isahero69.github.io/portafolio-laura-rincon/
+**Sitio publicado:** https://isahero69.github.io/natalia-rincon/
 
 - HTML + CSS + JavaScript puro, **sin compilación**.
 - Animaciones con [GSAP](https://gsap.com) + ScrollTrigger y scroll suave con [Lenis](https://lenis.darkroom.engineering) (por CDN, versiones fijadas).

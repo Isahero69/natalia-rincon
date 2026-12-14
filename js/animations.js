@@ -311,6 +311,12 @@ window.ANIM = (function () {
   function designTitles(reduce) {
     $$("[data-design]").forEach((h) => {
       if (h.querySelector(".dz")) return;
+      const variant = h.dataset.design === "circle" ? "circle" : "underline";
+      const INK = {
+        underline: { vb: 60, d: "M6 38 C 140 14, 280 52, 450 30 S 760 10, 994 34" },
+        // óvalo hecho a mano alrededor del título (cierra con un pequeño cruce)
+        circle: { vb: 100, d: "M90 62 C 40 30, 260 6, 520 6 C 780 6, 990 22, 980 52 C 970 86, 700 97, 470 95 C 230 93, 14 82, 24 54 C 32 30, 170 14, 300 10" },
+      }[variant];
       const dz = document.createElement("span");
       dz.className = "dz";
       dz.setAttribute("aria-hidden", "true");
@@ -318,15 +324,16 @@ window.ANIM = (function () {
         // cinta con las puntas cortadas en "V"
         '<svg class="dz__ribbon" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 10 L1000 0 L972 50 L1000 100 L0 90 L28 50 Z"/></svg>' +
         // trazo del lápiz
-        '<svg class="dz__ink" viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M6 38 C 140 14, 280 52, 450 30 S 760 10, 994 34"/></svg>' +
+        '<svg class="dz__ink dz__ink--' + variant + '" viewBox="0 0 1000 ' + INK.vb + '" preserveAspectRatio="none"><path d="' + INK.d + '"/></svg>' +
         // caja de selección con sus 8 manijas y la etiqueta del programa de diseño
         '<span class="dz__sel">' + ["tl", "tc", "tr", "ml", "mr", "bl", "bc", "br"].map((k) => '<i class="dz__h dz__h--' + k + '"></i>').join("") +
-        '<span class="dz__tag">' + h.id.replace("t-", "") + '.ai · 800</span></span>' +
+        '<span class="dz__tag">' + (h.dataset.designName || h.id.replace("t-", "") || "titulo") + '.ai · 800</span></span>' +
         // destellos que dibuja el esfero
         [0, 1, 2].map((k) => '<svg class="dz__spark dz__spark--' + k + '" viewBox="0 0 24 24"><path d="' + STAR + '"/></svg>').join("") +
         '<span class="dz__tool dz__tool--mouse">' + TOOL_SVG.mouse + "</span>" +
         '<span class="dz__tool dz__tool--pencil">' + TOOL_SVG.pencil + "</span>" +
         '<span class="dz__tool dz__tool--pen">' + TOOL_SVG.pen + "</span>";
+      dz.classList.add("dz--" + variant);
       h.prepend(dz);
 
       const ribbon = $(".dz__ribbon", dz), inkPath = $(".dz__ink path", dz), ink = $(".dz__ink", dz);
@@ -350,7 +357,7 @@ window.ANIM = (function () {
       const inkPoint = (prog) => {
         const b = box(), r = ink.getBoundingClientRect();
         const pt = inkPath.getPointAtLength(inkLen * prog);
-        return { x: r.left - b.left + (pt.x / 1000) * r.width, y: r.top - b.top + (pt.y / 60) * r.height };
+        return { x: r.left - b.left + (pt.x / 1000) * r.width, y: r.top - b.top + (pt.y / INK.vb) * r.height };
       };
       const sparkPoint = (el) => { const b = box(), r = el.getBoundingClientRect(); return { x: r.left - b.left + r.width * 0.5, y: r.top - b.top + r.height * 0.5 }; };
 
@@ -364,8 +371,13 @@ window.ANIM = (function () {
       const pencilFollow = { p: 0 };
       const movePencil = () => { const q = inkPoint(pencilFollow.p); gsap.set(pencil, { x: q.x, y: q.y }); };
 
+      const stir = () => {
+        if (window.WAVES) gsap.to(window.WAVES, { excite: 0.7, duration: 0.6, ease: "power2.out", yoyo: true, repeat: 1, repeatDelay: 1.6, overwrite: "auto" });
+        h.dispatchEvent(new CustomEvent("design:play", { bubbles: true }));
+      };
       function build() {
         const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } });
+        tl.add(stir, 0);
         const start = at(1.15, 1.6), a = at(-0.015, -0.04), z = at(1.015, 1.12);
 
         // 1) El mouse entra, arrastra una selección sobre el título y suelta
@@ -435,6 +447,7 @@ window.ANIM = (function () {
       // Al pasar el mouse: el lápiz vuelve a repasar el subrayado
       h.addEventListener("pointerenter", () => {
         if (busy || !idle) return; busy = true;
+        stir();
         pencilFollow.p = 0; movePencil();
         gsap.timeline({ onComplete: () => (busy = false) })
           .set(inkPath, { strokeDashoffset: inkLen })
@@ -529,6 +542,229 @@ window.ANIM = (function () {
         .set([capG, baseG], { transformOrigin: "0% 50%" });
     }
     gsap.delayedCall(2.4, cycle);
+  }
+
+
+  /* ---------- "Natalia Rincón": un trazo bézier vivo, editado con la pluma ----------
+     Mientras el nombre se escribe, la pluma lo acompaña; luego dibuja un trazo lila
+     con nodos y manijas, y cada cierto tiempo "edita" una manija: la curva se dobla. */
+  function nameLife(reduce) {
+    const line = $(".hero__line--script");
+    const name = line && $(".script", line);
+    if (!name) return;
+    const NS = "http://www.w3.org/2000/svg";
+    const nz = document.createElement("span");
+    nz.className = "nz";
+    nz.setAttribute("aria-hidden", "true");
+    nz.innerHTML = '<svg class="nz__svg"><path class="nz__path"/><g class="nz__handles"></g><g class="nz__nodes"></g></svg>' +
+      '<span class="nz__pen">' + TOOL_SVG.pen + "</span>";
+    line.appendChild(nz);
+    const svg = $(".nz__svg", nz), path = $(".nz__path", nz), gH = $(".nz__handles", nz), gN = $(".nz__nodes", nz), pen = $(".nz__pen", nz);
+
+    // Nodos: posición (fracción del nombre) y manija de salida
+    const A = [
+      { fx: 0.03, fy: 0.97, ha: -0.25, hl: 0.12 },
+      { fx: 0.36, fy: 0.9, ha: 0.12, hl: 0.14 },
+      { fx: 0.68, fy: 1.0, ha: -0.18, hl: 0.13 },
+      { fx: 0.98, fy: 0.84, ha: -0.4, hl: 0.08 },
+    ];
+    let pts = [];
+    const nodes = A.map(() => { const r = document.createElementNS(NS, "rect"); r.setAttribute("class", "nz__node"); gN.appendChild(r); return r; });
+    const hands = A.map(() => {
+      const g = document.createElementNS(NS, "g");
+      g.innerHTML = '<line class="nz__hl"/><line class="nz__hl"/><circle class="nz__hd" r="4"/><circle class="nz__hd" r="4"/>';
+      gH.appendChild(g); return g;
+    });
+    function layout() {
+      const L = line.getBoundingClientRect(), r = name.getBoundingClientRect();
+      svg.setAttribute("width", L.width); svg.setAttribute("height", L.height);
+      svg.setAttribute("viewBox", "0 0 " + L.width + " " + L.height);
+      const ox = r.left - L.left, oy = r.top - L.top;
+      pts = A.map((a) => ({ x: ox + r.width * a.fx, y: oy + r.height * a.fy, a }));
+      draw();
+    }
+    function draw() {
+      const w = pts.length ? pts[pts.length - 1].x - pts[0].x : 0;
+      const H = pts.map((p) => ({ dx: Math.cos(p.a.ha) * w * p.a.hl, dy: Math.sin(p.a.ha) * w * p.a.hl }));
+      let d = "M" + pts[0].x + " " + pts[0].y;
+      for (let k = 1; k < pts.length; k++) {
+        const p0 = pts[k - 1], p1 = pts[k];
+        d += " C" + (p0.x + H[k - 1].dx) + " " + (p0.y + H[k - 1].dy) + " " + (p1.x - H[k].dx) + " " + (p1.y - H[k].dy) + " " + p1.x + " " + p1.y;
+      }
+      path.setAttribute("d", d);
+      pts.forEach((p, k) => {
+        nodes[k].setAttribute("x", p.x - 5); nodes[k].setAttribute("y", p.y - 5);
+        nodes[k].setAttribute("width", 10); nodes[k].setAttribute("height", 10);
+        const [l1, l2] = hands[k].querySelectorAll("line"), [c1, c2] = hands[k].querySelectorAll("circle");
+        const ax = p.x - H[k].dx, ay = p.y - H[k].dy, bx = p.x + H[k].dx, by = p.y + H[k].dy;
+        l1.setAttribute("x1", p.x); l1.setAttribute("y1", p.y); l1.setAttribute("x2", ax); l1.setAttribute("y2", ay);
+        l2.setAttribute("x1", p.x); l2.setAttribute("y1", p.y); l2.setAttribute("x2", bx); l2.setAttribute("y2", by);
+        c1.setAttribute("cx", ax); c1.setAttribute("cy", ay); c2.setAttribute("cx", bx); c2.setAttribute("cy", by);
+      });
+    }
+    layout();
+    window.addEventListener("resize", () => { layout(); gsap.set(path, { strokeDasharray: path.getTotalLength() + 1 }); });
+
+    if (reduce) { gsap.set([gH, gN, pen], { autoAlpha: 0 }); return; }
+
+    const len = () => path.getTotalLength();
+    gsap.set(path, { strokeDasharray: len() + 1, strokeDashoffset: len() + 1 });
+    gsap.set([...nodes], { scale: 0, transformOrigin: "50% 50%", transformBox: "fill-box" });
+    gsap.set(gH, { autoAlpha: 0 });
+    gsap.set(pen, { autoAlpha: 0 });
+    const L0 = () => line.getBoundingClientRect(), R0 = () => name.getBoundingClientRect();
+
+    // 1) La pluma acompaña la escritura del nombre (mismo tiempo que el recorte del hero)
+    const intro = gsap.timeline({ delay: 0.35 });
+    const follow = { p: 0 };
+    intro.to(pen, { autoAlpha: 1, duration: 0.2 }, 0)
+      .to(follow, {
+        p: 1, duration: 1.8, ease: "power2.inOut",
+        onUpdate: () => {
+          const L = L0(), r = R0();
+          const x = r.left - L.left + r.width * follow.p;
+          const y = r.top - L.top + r.height * (0.55 + 0.18 * Math.sin(follow.p * Math.PI * 9));
+          gsap.set(pen, { x, y });
+        },
+      }, 0)
+    // 2) Luego dibuja el trazo bézier de izquierda a derecha y los nodos aparecen a su paso
+      .to(pen, { x: () => pts[0].x, y: () => pts[0].y, duration: 0.5, ease: "power2.inOut" }, 1.85);
+    const trace = { p: 0 };
+    intro.to(trace, {
+      p: 1, duration: 1.3, ease: "power1.inOut",
+      onUpdate: () => {
+        const q = path.getPointAtLength(len() * trace.p);
+        gsap.set(pen, { x: q.x, y: q.y });
+        gsap.set(path, { strokeDashoffset: (len() + 1) * (1 - trace.p) });
+      },
+    }, 2.4)
+      .to(nodes, { scale: 1, duration: 0.4, ease: "back.out(3)", stagger: 0.38 }, 2.4)
+      .to(gH, { autoAlpha: 1, duration: 0.4 }, 3.3)
+      .to(pen, { autoAlpha: 0, x: "+=40", y: "-=50", duration: 0.45, ease: "power2.in" }, 3.75)
+      .to([gH], { autoAlpha: 0, duration: 0.6 }, 4.6)
+      .to(nodes, { scale: 0, duration: 0.4, stagger: 0.06 }, 4.7)
+      .add(() => gsap.delayedCall(4, edit), 5.2);
+
+    // 3) Edición periódica: una manija gira, la curva se dobla y el nombre "respira"
+    let visible = true;
+    ScrollTrigger.create({ trigger: ".hero", start: "top bottom", end: "bottom top", onToggle: (st) => (visible = st.isActive) });
+    function edit() {
+      if (!visible || document.hidden) { gsap.delayedCall(2, edit); return; }
+      layout();
+      const k = gsap.utils.random([0, 1, 2, 3]);
+      const a = A[k], ha0 = a.ha, hl0 = a.hl;
+      gsap.timeline({ onComplete: () => gsap.delayedCall(gsap.utils.random(6, 9), edit) })
+        .to(nodes, { scale: 1, duration: 0.35, ease: "back.out(3)", stagger: 0.05 }, 0)
+        .to(gH, { autoAlpha: 1, duration: 0.35 }, 0.1)
+        .to(a, { ha: ha0 + gsap.utils.random([-0.55, 0.55]), hl: hl0 * 1.6, duration: 0.9, ease: "power2.inOut", onUpdate: draw }, 0.5)
+        .to(name, { skewX: -4, scaleY: 1.03, transformOrigin: "50% 100%", duration: 0.9, ease: "power2.inOut" }, 0.5)
+        .to(a, { ha: ha0, hl: hl0, duration: 1.4, ease: "elastic.out(1, 0.45)", onUpdate: draw }, 1.5)
+        .to(name, { skewX: 0, scaleY: 1, duration: 1.4, ease: "elastic.out(1, 0.45)" }, 1.5)
+        .to(gH, { autoAlpha: 0, duration: 0.5 }, 2.9)
+        .to(nodes, { scale: 0, duration: 0.35, stagger: 0.05 }, 3);
+    }
+  }
+
+  /* ---------- Ambiente: retícula de puntos, figuras de diseño y coordenadas ----------
+     Todo es sutil, va detrás del contenido y reacciona al cursor y a los títulos. */
+  function ambient(reduce) {
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    // 1) Retícula de puntos (como una mesa de trabajo) que se revela alrededor del cursor
+    const grid = document.createElement("div");
+    grid.className = "dotgrid";
+    grid.setAttribute("aria-hidden", "true");
+    document.body.appendChild(grid);
+    if (fine && !reduce) {
+      const st = { x: innerWidth / 2, y: innerHeight / 2, r: 0 };
+      const xTo = gsap.quickTo(st, "x", { duration: 0.6, ease: "power3.out" });
+      const yTo = gsap.quickTo(st, "y", { duration: 0.6, ease: "power3.out" });
+      const rTo = gsap.quickTo(st, "r", { duration: 0.8, ease: "power3.out" });
+      let base = 190;
+      addEventListener("pointermove", (e) => { xTo(e.clientX); yTo(e.clientY); rTo(base); }, { passive: true });
+      document.addEventListener("pointerleave", () => rTo(0));
+      // Sobre los títulos el área se agranda
+      $$("h1, h2, h3, [data-design]").forEach((t) => {
+        t.addEventListener("pointerenter", () => { base = 320; rTo(base); });
+        t.addEventListener("pointerleave", () => { base = 190; rTo(base); });
+      });
+      gsap.ticker.add(() => {
+        grid.style.setProperty("--mx", st.x + "px");
+        grid.style.setProperty("--my", st.y + "px");
+        grid.style.setProperty("--mr", st.r + "px");
+        grid.style.setProperty("--gy", -(window.scrollY * 0.15) % 26 + "px");
+      });
+    }
+
+    // 2) Figuras de diseño flotando detrás de cada encabezado
+    const SHAPES = [
+      // círculo con mira
+      '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30"/><path d="M40 2v18M40 60v18M2 40h18M60 40h18"/></svg>',
+      // curva bézier con nodos y manijas
+      '<svg viewBox="0 0 120 60"><path d="M8 50 C 30 6, 80 6, 112 40"/><path class="g-thin" d="M8 50 L30 6 M112 40 L80 6"/><rect class="g-node" x="4" y="46" width="8" height="8"/><rect class="g-node" x="108" y="36" width="8" height="8"/><circle class="g-dot" cx="30" cy="6" r="3"/><circle class="g-dot" cx="80" cy="6" r="3"/></svg>',
+      // estrella de cuatro puntas
+      '<svg viewBox="0 0 24 24"><path d="M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1 Z"/></svg>',
+      // marco de selección con manijas
+      '<svg viewBox="0 0 90 60"><rect x="6" y="6" width="78" height="48" stroke-dasharray="4 4"/><rect class="g-node" x="2" y="2" width="8" height="8"/><rect class="g-node" x="80" y="2" width="8" height="8"/><rect class="g-node" x="2" y="50" width="8" height="8"/><rect class="g-node" x="80" y="50" width="8" height="8"/></svg>',
+      // regla
+      '<svg viewBox="0 0 120 24"><rect x="2" y="4" width="116" height="16" rx="2"/><path class="g-thin" d="M12 4v6M22 4v4M32 4v6M42 4v4M52 4v8M62 4v4M72 4v6M82 4v4M92 4v6M102 4v4"/></svg>',
+      // mira "+"
+      '<svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg>',
+    ];
+    const hosts = $$(".sec-head, .contact, .project__head");
+    hosts.forEach((host, n) => {
+      const wrap = document.createElement("div");
+      wrap.className = "ghosts";
+      wrap.setAttribute("aria-hidden", "true");
+      const picks = [n % SHAPES.length, (n + 2) % SHAPES.length, (n + 4) % SHAPES.length];
+      // Siempre hacia la derecha y por fuera de los textos
+      const spots = host.classList.contains("contact")
+        ? [{ l: 70, t: 14 }, { l: 90, t: 30 }, { l: 56, t: 8 }]
+        : [{ l: 70, t: -6 }, { l: 92, t: 26 }, { l: 84, t: 70 }];
+      wrap.innerHTML = picks.map((s, k) => '<span class="ghost ghost--' + s + '" style="left:' + spots[k].l + "%;top:" + spots[k].t + '%">' + SHAPES[s] + "</span>").join("");
+      host.prepend(wrap);
+      const gs = $$(".ghost", wrap);
+      if (reduce) return;
+      gs.forEach((g, k) => {
+        gsap.fromTo(g, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 1.2, ease: "back.out(2)", delay: 0.3 + k * 0.2,
+          scrollTrigger: { trigger: host, start: "top 85%", once: true } });
+        gsap.to(g, { y: k % 2 ? -14 : 14, rotation: k % 2 ? 10 : -10, duration: 4 + k * 1.3, ease: "sine.inOut", yoyo: true, repeat: -1 });
+        // paralaje suave con el scroll
+        gsap.to(g.firstElementChild, { yPercent: (k + 1) * -35, ease: "none",
+          scrollTrigger: { trigger: host, start: "top bottom", end: "bottom top", scrub: true } });
+      });
+      // Reaccionan cuando su título se diseña o se toca
+      host.addEventListener("design:play", () => {
+        gsap.fromTo(gs, { scale: 1 }, { scale: 1.35, rotation: "+=45", duration: 0.5, ease: "back.out(3)", yoyo: true, repeat: 1, stagger: 0.08, overwrite: false });
+      });
+      // y se apartan un poco del cursor
+      if (fine) host.addEventListener("pointermove", (e) => {
+        gs.forEach((g) => {
+          const r = g.getBoundingClientRect();
+          const dx = r.left + r.width / 2 - e.clientX, dy = r.top + r.height / 2 - e.clientY;
+          const d = Math.hypot(dx, dy) || 1, f = Math.max(0, 1 - d / 260) * 36;
+          gsap.to(g, { x: (dx / d) * f, duration: 0.8, ease: "power3.out", overwrite: "auto" });
+        });
+      });
+    });
+
+    // 3) Coordenadas junto al cursor, como en un programa de diseño
+    if (fine && !reduce) {
+      const c = document.createElement("div");
+      c.className = "coords mono";
+      c.setAttribute("aria-hidden", "true");
+      document.body.appendChild(c);
+      const cx = gsap.quickTo(c, "x", { duration: 0.25, ease: "power3.out" });
+      const cy = gsap.quickTo(c, "y", { duration: 0.25, ease: "power3.out" });
+      let shown = false;
+      addEventListener("pointermove", (e) => {
+        cx(e.clientX + 16); cy(e.clientY + 18);
+        c.textContent = "x " + Math.round(e.clientX) + "  y " + Math.round(e.clientY + window.scrollY);
+        const onLink = e.target.closest && e.target.closest("a, button, .channel");
+        const want = !onLink;
+        if (want !== shown) { shown = want; c.classList.toggle("is-on", want); }
+      }, { passive: true });
+    }
   }
 
   /* ---------- 9. Botones magnéticos ---------- */
@@ -879,7 +1115,7 @@ window.ANIM = (function () {
   }
 
   return {
-    rotator, wavyQuote, scramble, rollLinks, waveTitles, designTitles, portfolioLife, traits, portrait, programs,
+    rotator, wavyQuote, scramble, rollLinks, waveTitles, designTitles, portfolioLife, nameLife, ambient, traits, portrait, programs,
     splitChars, splitLines, preloader, heroPrepare, heroIntro, heroScroll,
     textReveals, imageReveals, rowReveals, workPreview, marquee, contactPanel,
     magnetic, curtainIn, curtainOut,

@@ -109,6 +109,7 @@
     ANIM.scramble(reduce);
     ANIM.waveTitles(reduce);
     if (ANIM.designTitles) ANIM.designTitles(reduce);
+    if (ANIM.ambient) ANIM.ambient(reduce);
     ScrollTrigger.refresh();
   }
 
@@ -130,7 +131,7 @@
       // Ancla al llegar desde otra página (p. ej. index.html#trabajo)
       if (location.hash && $(location.hash)) scrollToTarget($(location.hash), true);
 
-      const intro = () => { ANIM.heroIntro(reduce); if (ANIM.portfolioLife) ANIM.portfolioLife(reduce); };
+      const intro = () => { ANIM.heroIntro(reduce); if (ANIM.portfolioLife) ANIM.portfolioLife(reduce); if (ANIM.nameLife) ANIM.nameLife(reduce); };
       if (reduce || fromTransition) {
         $(".preloader") && $(".preloader").remove();
         ANIM.curtainIn(reduce);

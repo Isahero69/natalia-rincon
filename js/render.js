@@ -232,7 +232,7 @@
           <span data-fade>${esc(p.category)}</span>
           <span data-fade>(${esc(p.year)})</span>
         </div>
-        <h1 class="project__title" aria-label="${esc(p.title)}"><span data-split="chars">${esc(p.title)}</span></h1>
+        <h1 class="project__title" data-design="underline" data-design-name="${esc(p.id)}" aria-label="${esc(p.title)}"><span data-split="chars">${esc(p.title)}</span></h1>
         <p class="project__summary" data-split="lines">${esc(p.summary)}</p>
       </section>
 
