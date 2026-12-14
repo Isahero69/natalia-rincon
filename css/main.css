@@ -209,7 +209,13 @@ a:hover > .roll .roll__in, a:focus-visible > .roll .roll__in { transform: transl
   display: grid; gap: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line-strong); align-items: center;
 }
 .hero__role { font-size: var(--fs-lead); font-weight: 500; letter-spacing: -0.035em; line-height: 1.15; }
-.hero__quote { color: var(--fg); }
+.hero__quote {
+  font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;
+  font-size: clamp(1.9rem, 1rem + 3.4vw, 4.4rem); cursor: default;
+}
+.wavy__line { display: block; white-space: nowrap; }
+.wavy__ch { display: inline-block; will-change: transform; transition: color 0.3s; }
+.wavy__ch.is-crest { color: var(--c-accent); -webkit-text-stroke: 1px var(--c-black); }
 
 /* Palabra rotativa con resaltado lila */
 .rotator {
@@ -220,8 +226,6 @@ a:hover > .roll .roll__in, a:focus-visible > .roll .roll__in { transform: transl
 }
 .rotator__word { display: block; white-space: nowrap; line-height: 1.2; }
 .js .rotator__word { position: absolute; left: 0.25em; top: 0; }
-.js .rotator__word:not(:first-child) { transform: translateY(110%); }
-.no-js .rotator__word:not(:first-child) { display: none; }
 
 /* Botón circular de scroll */
 .scroll-btn {
@@ -243,8 +247,8 @@ a:hover > .roll .roll__in, a:focus-visible > .roll .roll__in { transform: transl
 @media (min-width: 768px) {
   .hero__title { font-size: clamp(3.4rem, 0.4rem + 12.4vw, 19rem); }
   .hero__foot { grid-template-columns: repeat(12, 1fr); column-gap: var(--col-gap); }
-  .hero__role { grid-column: 1 / 7; }
-  .hero__quote { grid-column: 7 / 10; }
+  .hero__role { grid-column: 1 / 6; }
+  .hero__quote { grid-column: 6 / 11; }
   .scroll-btn { grid-column: 11 / 13; justify-self: end; }
 }
 
@@ -283,13 +287,24 @@ a:hover > .roll .roll__in, a:focus-visible > .roll .roll__in { transform: transl
   background: var(--c-white); color: var(--fg) !important; border: 1.5px solid var(--c-black);
   white-space: nowrap; font-size: 0.75rem;
 }
-.portrait__tag--a { left: -2%; top: 24%; }
+.portrait__tag--a { left: -2%; top: 24%; display: inline-flex; align-items: center; gap: 0.45rem; text-transform: none; }
+.hand { width: 1.35em; height: 1.35em; fill: none; stroke: var(--c-black); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform-origin: 70% 90%; animation: wave-hand 2.6s ease-in-out infinite; }
+@keyframes wave-hand {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  8% { transform: rotate(16deg); } 16% { transform: rotate(-10deg); } 24% { transform: rotate(16deg); }
+  32% { transform: rotate(-6deg); } 40% { transform: rotate(10deg); }
+}
 .portrait__tag--b { right: 0; bottom: 18%; background: var(--c-black); color: var(--c-white) !important; }
 .portrait figcaption { margin-top: 1rem; text-align: center; }
 
-.eyebrow { display: flex; align-items: center; margin-bottom: 1.5rem; color: var(--fg); }
-.about__lead { font-size: var(--fs-lead); font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; margin-bottom: 1.75rem; }
-.about__body { color: var(--muted); max-width: 52ch; margin-bottom: 1.25rem; }
+.about__title {
+  font-size: clamp(2.2rem, 1rem + 4vw, 5rem); font-weight: 800; letter-spacing: -0.055em; line-height: 0.95;
+  margin-bottom: 2rem;
+}
+.about__body {
+  color: rgba(10, 10, 10, 0.78); max-width: 54ch; margin-bottom: 1.25rem;
+  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.35rem); line-height: 1.55;
+}
 .about__text .label { margin-top: 2.5rem; }
 
 .traits { display: flex; flex-wrap: wrap; gap: 1.1rem 0.7rem; margin-bottom: 2.75rem; }
@@ -333,25 +348,40 @@ a:hover > .roll .roll__in, a:focus-visible > .roll .roll__in { transform: transl
 .prog.is-active .prog__uses li { color: var(--fg); }
 .prog__info { transition: opacity 0.5s; }
 .programs__list.is-live .prog:not(.is-active) .prog__info { opacity: 0.4; }
-.programs__hint { margin-top: 2.5rem; }
+.programs__hint { margin-top: 2.5rem; text-transform: none; }
+.sec-head__count--case { text-transform: none; }
 
 /* Natalia (avatar) */
-.hopper { position: absolute; left: 0; top: 0; z-index: 3; width: 6rem; pointer-events: none; }
-.hopper__body {
-  width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
-  background: var(--c-accent); border: 3px solid var(--c-black);
-  transform-origin: 50% 100%;
+.hopper { position: absolute; left: 0; top: 0; z-index: 3; width: 5.4rem; pointer-events: none; }
+@media (max-width: 899px) {
+  .programs__stage { padding-top: 0.5rem; }
+  .prog { padding-right: 5.8rem; }   /* espacio para Natalia, que camina por la derecha */
 }
-.hopper__body img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
+.hopper__body { display: flex; flex-direction: column; align-items: center; transform-origin: 50% 100%; }
+.hopper__head {
+  position: relative; z-index: 2; width: 74%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  background: var(--c-accent); border: 3px solid var(--c-black); margin-bottom: -9%;
+  transform-origin: 50% 90%;
+}
+.hopper__head img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
+.hopper__fig { width: 100%; height: auto; overflow: visible; display: block; }
+.hopper__fig .limb-out { stroke: var(--c-black); stroke-width: 12; stroke-linecap: round; fill: none; }
+.hopper__fig .limb-in { stroke: var(--c-white); stroke-width: 6.5; stroke-linecap: round; fill: none; }
+.hopper__fig .limb-pants { stroke: var(--c-black); stroke-width: 9; stroke-linecap: round; fill: none; }
+.hopper__fig .torso { fill: var(--c-white); stroke: var(--c-black); stroke-width: 3; stroke-linejoin: round; }
+.hopper__fig .necklace { fill: none; stroke: var(--c-accent); stroke-width: 1.8; }
+.hopper__fig .pendant { fill: var(--c-accent); stroke: var(--c-black); stroke-width: 1; }
+.hopper__fig .handc, .hopper__fig .shoe { fill: var(--c-white); stroke: var(--c-black); stroke-width: 3; }
+.hopper__fig .shoe { fill: var(--c-black); }
 .hopper__shadow {
-  position: absolute; left: 15%; right: 15%; bottom: -8px; height: 8px; border-radius: 50%;
+  position: absolute; left: 18%; right: 18%; bottom: -5px; height: 8px; border-radius: 50%;
   background: rgba(10, 10, 10, 0.18); z-index: -1;
 }
 html.no-js .hopper { display: none; }
 html.js .hopper { opacity: 0; }
 
 @media (min-width: 900px) {
-  .programs__stage { padding-top: 9rem; }
+  .programs__stage { padding-top: clamp(13.5rem, 9.5rem + 4.5vw, 17rem); }
   .programs__list { grid-template-columns: repeat(7, 1fr); gap: var(--col-gap); align-items: start; }
   .prog { grid-template-columns: 1fr; gap: 0; }
   /* Escalera descendente, como en la referencia */
@@ -364,7 +394,7 @@ html.js .hopper { opacity: 0; }
   .prog:nth-child(7) { margin-top: 7.4rem; }
   .prog__icon { width: min(100%, 8.5rem); font-size: clamp(2.2rem, 1rem + 2vw, 3.4rem); border-radius: 1.2rem; }
   .prog__name { margin-top: 1rem; }
-  .hopper { width: clamp(6rem, 3.5rem + 3.6vw, 8.5rem); }
+  .hopper { width: clamp(7.5rem, 5rem + 3.4vw, 10rem); }
 }
 
 /* ---------- TRABAJO ---------- */

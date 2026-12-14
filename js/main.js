@@ -119,6 +119,7 @@
       ANIM.marquee(reduce);
       ANIM.workPreview(reduce);
       ANIM.rotator(reduce);
+      ANIM.wavyQuote(reduce);
       ANIM.traits(reduce);
       ANIM.portrait(reduce);
       ANIM.programs(reduce);

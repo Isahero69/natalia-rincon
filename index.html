@@ -116,17 +116,13 @@
       <div class="hero__foot">
         <p class="hero__role" data-hero-meta>
           diseño
-          <span class="rotator" data-rotator aria-live="off">
-            <span class="rotator__word">identidad corporativa</span>
-            <span class="rotator__word">branding</span>
-            <span class="rotator__word">publicidad p.o.p.</span>
-            <span class="rotator__word">redes sociales</span>
-            <span class="rotator__word">meta ads</span>
-            <span class="rotator__word">páginas web</span>
-          </span>
+          <span class="rotator" data-rotator data-words="identidad corporativa|branding|publicidad P.O.P.|redes sociales|meta ads|páginas web"><span class="rotator__word">identidad corporativa</span></span>
           <br>con intención, en cualquier formato.
         </p>
-        <p class="hero__quote mono" data-hero-meta data-scramble>nada es permanente. el diseño tampoco.</p>
+        <p class="hero__quote" data-hero-meta data-wavy aria-label="Nada es permanente. El diseño tampoco.">
+          <span class="wavy__line">nada es permanente.</span>
+          <span class="wavy__line">el diseño tampoco.</span>
+        </p>
         <a class="scroll-btn magnetic" href="#sobre-mi" data-scroll data-hero-meta data-cursor="bajar" aria-label="bajar a sobre mí">
           <svg class="scroll-btn__ring" viewBox="0 0 120 120" aria-hidden="true">
             <defs><path id="ring" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
@@ -152,16 +148,15 @@
             <div class="portrait__img" data-portrait-img>
               <img src="./assets/img/natalia.webp" width="820" height="859" alt="Retrato ilustrado de Natalia Rincón" decoding="async">
             </div>
-            <span class="portrait__tag portrait__tag--a mono" aria-hidden="true">hola, soy natalia ✦</span>
+            <span class="portrait__tag portrait__tag--a mono" aria-hidden="true"><svg class="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V10m0 0V5.5a1.5 1.5 0 0 1 3 0V12m0-2.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L3.3 16a1.6 1.6 0 0 1 2.5-2L7 15.2V11"/></svg> ¡hola, soy natalia!</span>
             <span class="portrait__tag portrait__tag--b mono" aria-hidden="true">diseño gráfico</span>
           </div>
           <figcaption class="mono">laura natalia rincón sarmiento — <span data-city>bogotá, co</span></figcaption>
         </figure>
 
         <div class="about__text">
-          <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span>técnico en diseño gráfico</p>
-          <p class="about__lead" data-split="lines">Técnico en Diseño Gráfico con conocimientos en identidad corporativa, branding, diseño publicitario P.O.P., creación de contenido para redes sociales y publicidad digital mediante Meta Ads.</p>
-          <p class="about__body" data-split="lines">Manejo de diseño de logotipos, piezas gráficas, campañas publicitarias y material promocional. Cuento además con conocimientos básicos en administración de páginas web mediante WordPress.</p>
+          <h3 class="about__title" data-wave><span data-split="chars">Técnico en Diseño Gráfico</span></h3>
+          <p class="about__body" data-split="lines">Con conocimientos en identidad corporativa, branding, diseño publicitario P.O.P., creación de contenido para redes sociales y publicidad digital mediante Meta Ads. Manejo de diseño de logotipos, piezas gráficas, campañas publicitarias y material promocional. Cuento además con conocimientos básicos en administración de páginas web mediante WordPress.</p>
           <p class="about__body" data-split="lines">Me caracterizo por mi creatividad, responsabilidad, atención al detalle y capacidad para desarrollar propuestas visuales que fortalezcan la imagen y el posicionamiento de las marcas.</p>
 
           <h3 class="mono label">me caracteriza</h3>
@@ -183,15 +178,26 @@
     <section class="programs" id="programas" aria-labelledby="t-programas">
       <header class="sec-head">
         <span class="mono sec-head__idx">(02)</span>
-        <h2 class="sec-head__title" id="t-programas" data-wave><span data-split="chars">programas</span></h2>
-        <span class="mono sec-head__count" data-scramble>¡…y para qué los uso!</span>
+        <h2 class="sec-head__title" id="t-programas" data-wave><span data-split="chars">Programas</span></h2>
+        <span class="mono sec-head__count sec-head__count--case" data-scramble>¡…Y para qué los uso!</span>
       </header>
 
       <div class="programs__stage" data-programs>
         <!-- Natalia salta de programa en programa -->
         <div class="hopper" data-hopper aria-hidden="true">
           <div class="hopper__body">
-            <img src="./assets/img/natalia-avatar.webp" width="280" height="295" alt="" loading="lazy" decoding="async">
+            <div class="hopper__head">
+              <img src="./assets/img/natalia-avatar.webp" width="280" height="295" alt="" loading="lazy" decoding="async">
+            </div>
+            <!-- Cuerpo dibujado (estilo garabato, paleta del sitio) -->
+            <svg class="hopper__fig" viewBox="0 0 100 96" aria-hidden="true">
+              <g class="leg leg--l"><path class="limb-out" d="M43 50 L40 80"/><path class="limb-pants" d="M43 50 L40 80"/><ellipse class="shoe" cx="37" cy="85" rx="8" ry="4.5"/></g>
+              <g class="leg leg--r"><path class="limb-out" d="M57 50 L60 80"/><path class="limb-pants" d="M57 50 L60 80"/><ellipse class="shoe" cx="63" cy="85" rx="8" ry="4.5"/></g>
+              <path class="torso" d="M30 10 Q50 2 70 10 L67 52 Q50 57 33 52 Z"/>
+              <path class="necklace" d="M42 9 Q50 21 58 9"/><circle class="pendant" cx="50" cy="17" r="2.4"/>
+              <g class="arm arm--l"><path class="limb-out" d="M31 13 L23 42"/><path class="limb-in" d="M31 13 L23 42"/><circle class="handc" cx="22" cy="46" r="5.2"/></g>
+              <g class="arm arm--r"><path class="limb-out" d="M69 13 L77 42"/><path class="limb-in" d="M69 13 L77 42"/><circle class="handc" cx="78" cy="46" r="5.2"/></g>
+            </svg>
           </div>
           <span class="hopper__shadow"></span>
         </div>
@@ -199,7 +205,7 @@
           <!-- Se llena desde js/data.js -->
         </ol>
       </div>
-      <p class="programs__hint mono">toca un programa y natalia salta hasta él.</p>
+      <p class="programs__hint mono">Toca un programa y Natalia salta hasta él.</p>
     </section>
 
     <!-- ======================= TRABAJO ======================= -->

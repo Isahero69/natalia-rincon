@@ -319,24 +319,69 @@ window.ANIM = (function () {
      Palabras secundarias con vida propia
      ========================================================== */
 
-  // Palabra rotativa del hero (resaltado lila que cambia de ancho)
+  // Palabra rotativa del hero: solo hay una palabra en pantalla (más la que sale),
+  // así nunca se superponen, aunque la pestaña quede en segundo plano.
   function rotator(reduce) {
     $$("[data-rotator]").forEach((box) => {
-      const words = $$(".rotator__word", box);
+      const words = (box.dataset.words || "").split("|").filter(Boolean);
       if (words.length < 2) return;
       let i = 0;
+      let cur = $(".rotator__word", box);
       const fit = (el) => (box.style.width = el.offsetWidth + parseFloat(getComputedStyle(box).paddingLeft) * 2 + "px");
-      gsap.set(words, { yPercent: (k) => (k === 0 ? 0 : 110) });
-      fit(words[0]);
-      window.addEventListener("resize", () => fit(words[i]));
-      if (reduce) return;
-      const next = () => {
-        const cur = words[i]; i = (i + 1) % words.length; const nw = words[i];
-        gsap.to(cur, { yPercent: -110, duration: 0.7, ease: "expo.inOut" });
-        gsap.fromTo(nw, { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: "expo.inOut" });
+      fit(cur);
+      window.addEventListener("resize", () => fit(cur));
+      setInterval(() => {
+        if (document.hidden) return;
+        // limpieza defensiva: en el rótulo solo queda la palabra actual
+        $$(".rotator__word", box).forEach((w) => { if (w !== cur) { gsap.killTweensOf(w); w.remove(); } });
+        i = (i + 1) % words.length;
+        const old = cur;
+        const nw = document.createElement("span");
+        nw.className = "rotator__word";
+        nw.textContent = words[i];
+        box.appendChild(nw);
+        cur = nw;
         fit(nw);
-      };
-      gsap.delayedCall(2.2, function loop() { next(); gsap.delayedCall(2.2, loop); });
+        if (reduce) { old.remove(); return; }
+        gsap.to(old, { yPercent: -110, duration: 0.6, ease: "expo.inOut", onComplete: () => old.remove() });
+        gsap.fromTo(nw, { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: "expo.inOut" });
+      }, 2400);
+    });
+  }
+
+  // Frase que flota sobre las olas: cada letra sube y baja siguiendo una onda
+  // que avanza; la cresta se pinta de lila. Al pasar el cursor, las olas se agitan.
+  function wavyQuote(reduce) {
+    const q = $("[data-wavy]");
+    if (!q) return;
+    $$(".wavy__line", q).forEach((line) => {
+      line.setAttribute("aria-hidden", "true");
+      line.innerHTML = Array.from(line.textContent.trim())
+        .map((c) => (c === " " ? " " : '<span class="wavy__ch">' + c + "</span>"))
+        .join("");
+    });
+    if (reduce) return;
+    const chars = $$(".wavy__ch", q);
+    let xs = [];
+    const measure = () => (xs = chars.map((c) => { const r = c.getBoundingClientRect(); return (r.left + r.width / 2) / window.innerWidth; }));
+    measure();
+    window.addEventListener("resize", measure);
+
+    let boost = 0, target = 0, visible = true;
+    q.addEventListener("pointerenter", () => { target = 1; if (window.WAVES) window.WAVES.excite = 1; });
+    q.addEventListener("pointerleave", () => { target = 0; if (window.WAVES) window.WAVES.excite = 0; });
+    ScrollTrigger.create({ trigger: q, start: "top bottom", end: "bottom top", onToggle: (s) => (visible = s.isActive) });
+
+    gsap.ticker.add((time) => {
+      if (!visible) return;
+      boost += (target - boost) * 0.06;
+      const amp = 5 + boost * 12;
+      chars.forEach((c, k) => {
+        const ph = xs[k] * Math.PI * 2 * 1.4 - time * 1.8;
+        const s = Math.sin(ph);
+        c.style.transform = "translateY(" + (s * amp).toFixed(2) + "px) rotate(" + (Math.cos(ph) * (1.5 + boost * 5)).toFixed(2) + "deg)";
+        c.classList.toggle("is-crest", s < -0.93);
+      });
     });
   }
 
@@ -452,8 +497,29 @@ window.ANIM = (function () {
     const target = (i) => {
       const icon = $(".prog__icon", items[i]);
       const s = stage.getBoundingClientRect(), r = icon.getBoundingClientRect();
-      return { x: r.left - s.left + r.width / 2 - hopper.offsetWidth / 2, y: r.top - s.top - hopper.offsetHeight + 6 };
+      // En móvil Natalia camina por el borde derecho, a la altura del ícono activo
+      if (window.innerWidth < 900) return { x: s.width - hopper.offsetWidth, y: r.bottom - s.top - hopper.offsetHeight };
+      return { x: r.left - s.left + r.width / 2 - hopper.offsetWidth / 2, y: r.top - s.top - hopper.offsetHeight + 4 };
     };
+
+    // Partes del cuerpo (rotan sobre hombros y caderas)
+    const head = $(".hopper__head", hopper);
+    const armL = $(".arm--l", hopper), armR = $(".arm--r", hopper);
+    const legL = $(".leg--l", hopper), legR = $(".leg--r", hopper);
+    gsap.set(armL, { svgOrigin: "31 13" }); gsap.set(armR, { svgOrigin: "69 13" });
+    gsap.set(legL, { svgOrigin: "43 50" }); gsap.set(legR, { svgOrigin: "57 50" });
+
+    // Reposo: brazos y cabeza se mecen suavemente
+    const idle = gsap.timeline({ repeat: -1, yoyo: true, paused: true, defaults: { duration: 1.2, ease: "sine.inOut" } })
+      .to(armL, { rotation: 8 }, 0).to(armR, { rotation: -8 }, 0).to(head, { rotation: 4, y: -2 }, 0);
+
+    // Saludo con la mano derecha
+    const greet = () => gsap.timeline()
+      .to(armR, { rotation: -150, duration: 0.35, ease: "back.out(2)" })
+      .to(armR, { rotation: -122, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 5 })
+      .to(head, { rotation: -6, duration: 0.3, ease: "sine.inOut" }, 0.1)
+      .to([armR, head], { rotation: 0, duration: 0.45, ease: "power2.inOut" })
+      .add(() => idle.restart());
 
     const showUses = (i) => {
       items.forEach((it, k) => it.classList.toggle("is-active", k === i));
@@ -470,15 +536,28 @@ window.ANIM = (function () {
       if (jumping) jumping.kill();
       if (instant || reduce || current < 0) {
         gsap.set(hopper, { x: p.x, y: p.y, opacity: 1 });
-        if (current < 0 && !reduce) gsap.fromTo(hopper, { opacity: 0, y: p.y - 60 }, { opacity: 1, y: p.y, duration: 0.8, ease: "bounce.out" });
+        if (current < 0 && !reduce) {
+          gsap.fromTo(hopper, { opacity: 0, y: p.y - 60 }, { opacity: 1, y: p.y, duration: 0.8, ease: "bounce.out" });
+          jumping = gsap.timeline({ delay: 0.7 }).add(greet());
+        }
         current = i; showUses(i); return;
       }
+      idle.pause();
       const from = { x: gsap.getProperty(hopper, "x"), y: gsap.getProperty(hopper, "y") };
       const peak = Math.min(from.y, p.y) - Math.max(70, Math.abs(p.x - from.x) * 0.25);
       const dir = p.x >= from.x ? 1 : -1;
       current = i;
       jumping = gsap.timeline()
-        .to(body, { scaleY: 0.82, scaleX: 1.1, duration: 0.14, ease: "power2.in" })                  // se agacha
+        .to(armL, { rotation: -28, duration: 0.14, ease: "power2.in" }, 0)                          // impulso con los brazos
+        .to(armR, { rotation: 28, duration: 0.14, ease: "power2.in" }, 0)
+        .to(armL, { rotation: 150, duration: 0.3, ease: "power2.out" }, 0.14)                        // brazos arriba
+        .to(armR, { rotation: -150, duration: 0.3, ease: "power2.out" }, 0.14)
+        .to(legL, { rotation: 28, duration: 0.3, ease: "power2.out" }, 0.14)                         // piernas abiertas
+        .to(legR, { rotation: -28, duration: 0.3, ease: "power2.out" }, 0.14)
+        .to(head, { rotation: 8 * dir, duration: 0.3 }, 0.14)
+        .to([armL, armR, legL, legR, head], { rotation: 0, duration: 0.3, ease: "power2.in" }, 0.55)
+        .add(greet(), 1.05)
+        .to(body, { scaleY: 0.82, scaleX: 1.1, duration: 0.14, ease: "power2.in" }, 0)                  // se agacha
         .to(body, { scaleY: 1.08, scaleX: 0.94, rotation: 14 * dir, duration: 0.25, ease: "power2.out" })
         .to(hopper, { x: p.x, duration: 0.7, ease: "power1.inOut" }, 0.14)
         .to(hopper, { y: peak, duration: 0.35, ease: "power2.out" }, 0.14)
@@ -530,7 +609,7 @@ window.ANIM = (function () {
   }
 
   return {
-    rotator, scramble, rollLinks, waveTitles, traits, portrait, programs,
+    rotator, wavyQuote, scramble, rollLinks, waveTitles, traits, portrait, programs,
     splitChars, splitLines, preloader, heroPrepare, heroIntro, heroScroll,
     textReveals, imageReveals, rowReveals, workPreview, marquee, contactPanel,
     magnetic, curtainIn, curtainOut,

@@ -11,8 +11,8 @@ window.SITE = {
   fullName: "Laura Natalia Rincón Sarmiento",
   short: "natalia rincón",
   role: "técnico en diseño gráfico",
-  city: "bogotá, co",                 // TODO: confirmar ciudad
-  timezone: "America/Bogota",
+  city: "medellín, antioquia",
+  timezone: "America/Bogota",         // hora de Colombia
   email: "laura.natalia.rincon@gmail.com",
   phone: "3052017227",                // WhatsApp (Colombia, +57)
   // TODO: copiar el PDF a assets/cv/ y poner aquí "./assets/cv/CV_Laura_Rincon.pdf".
@@ -31,13 +31,13 @@ window.SITE = {
    code: letras del ícono · uses: lista que aparece al "aterrizar"
    ---------------------------------------------------------- */
 window.PROGRAMS = [
-  { code: "Ai", name: "illustrator", uses: ["ilustraciones", "logos", "stickers", "íconos", "afiches", "publicidad p.o.p.", "infografías", "presentaciones", "documentos", "publicaciones rr.ss."] },
-  { code: "Ps", name: "photoshop", uses: ["ilustraciones", "arte conceptual", "collages", "edición de fotos"] },
-  { code: "Id", name: "indesign", uses: ["libros", "revistas", "documentos"] },
-  { code: "Ca", name: "canva", uses: ["logotipos", "publicaciones para instagram y facebook", "tarjetas de presentación", "pendones y flyers", "presentaciones", "identidad corporativa"] },
-  { code: "Cc", name: "capcut", uses: ["edición de video", "videos y reels", "efectos y transiciones"] },
-  { code: "Wp", name: "wordpress", uses: ["edición de contenido", "personalización de páginas", "organización visual"] },
-  { code: "Ma", name: "meta ads manager", uses: ["configuración de campañas", "segmentación de públicos", "creación de anuncios", "pauta digital"] },
+  { code: "AI", name: "Illustrator", uses: ["Ilustraciones", "Logos", "Stickers", "Íconos", "Afiches", "Publicidad P.O.P.", "Infografías", "Presentaciones", "Documentos", "Publicaciones RR.SS."] },
+  { code: "PS", name: "Photoshop", uses: ["Ilustraciones", "Arte conceptual", "Collages", "Edición de fotos"] },
+  { code: "ID", name: "InDesign", uses: ["Libros", "Revistas", "Documentos"] },
+  { code: "CA", name: "Canva", uses: ["Publicaciones para Instagram y Facebook", "Presentaciones", "Catálogos digitales"] },
+  { code: "CC", name: "CapCut", uses: ["Edición de videos y reels", "Efectos y transiciones"] },
+  { code: "WP", name: "WordPress", uses: ["Edición de contenido", "Personalización de páginas", "Organización visual"] },
+  { code: "MA", name: "Meta Ads Manager", uses: ["Configuración de campañas", "Segmentación de públicos", "Creación de anuncios", "Pauta digital"] },
 ];
 
 /* ----------------------------------------------------------

@@ -33,6 +33,9 @@ window.initWaves = function initWaves() {
   window.addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.target = 1; }, { passive: true });
   document.addEventListener("pointerleave", () => (mouse.target = 0));
   let scrollY = window.scrollY, scrollV = 0, lastScroll = scrollY;
+  // API mínima: otras animaciones pueden "agitar" las olas (0 = calma, 1 = agitadas)
+  window.WAVES = { excite: 0 };
+  let excite = 0;
 
   function draw(t) {
     ctx.clearRect(0, 0, w, h);
@@ -51,7 +54,7 @@ window.initWaves = function initWaves() {
           const phase = t * r.speed + k * r.twist;
           let y =
             h * (r.base + drift + r.spread * (k - 0.5)) +
-            h * r.amp * (
+            h * r.amp * (1 + excite * 0.9) * (
               Math.sin(nx * r.freq * TAU + phase) * 0.6 +
               Math.sin(nx * r.freq * 0.47 * TAU - phase * 1.3 + 1.7) * 0.4 +
               Math.sin(nx * 5.3 + t * 0.9 + k * 3) * 0.06 * (1 + scrollV)
@@ -73,10 +76,12 @@ window.initWaves = function initWaves() {
 
   if (reduce) { draw(4); window.addEventListener("resize", () => draw(4)); return; }
 
-  let start = performance.now(), running = true;
+  let running = true, t = 0, last = performance.now();
   function frame(now) {
     if (!running) return;
-    const t = (now - start) / 1000;
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    excite += (window.WAVES.excite - excite) * 0.04;
+    t += dt * (1 + excite * 2.5);          // agitadas = más rápidas
     mouse.sx += (mouse.x - mouse.sx) * 0.08;
     mouse.sy += (mouse.y - mouse.sy) * 0.08;
     mouse.power += (mouse.target - mouse.power) * 0.05;
@@ -91,6 +96,6 @@ window.initWaves = function initWaves() {
   // Pausa cuando la pestaña no está visible
   document.addEventListener("visibilitychange", () => {
     running = !document.hidden;
-    if (running) requestAnimationFrame(frame);
+    if (running) { last = performance.now(); requestAnimationFrame(frame); }
   });
 };
