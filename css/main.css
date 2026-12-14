@@ -29,6 +29,10 @@ body {
   line-height: 1.4;
 }
 .label { margin-bottom: 1rem; }
+.keep-case, [data-city] { text-transform: none !important; }
+/* Si Moduley está instalada en el equipo de quien visita, se usa; si no, Great Vibes */
+@font-face { font-family: "Moduley"; src: local("Moduley"), local("Moduley - Personal Use"), local("Moduley-PersonalUse"); font-display: swap; }
+.script { font-family: var(--f-script); font-weight: 400; letter-spacing: 0; text-transform: none; }
 :focus-visible { outline: 2px solid var(--c-black); outline-offset: 4px; }
 
 .skip {
@@ -135,6 +139,7 @@ html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
 .nav.is-scrolled { background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .nav.is-hidden { transform: translateY(-110%); }
 .nav__brand { font-weight: 800; letter-spacing: -0.04em; font-size: 1.1rem; }
+.nav__brand.script { font-size: 1.9rem; line-height: 1; padding-top: 0.15em; }
 .nav__clock { display: none; }
 .nav__links { display: none; gap: 0.35rem; }
 .nav__links a {
@@ -177,6 +182,7 @@ a:hover > .roll .roll__in, a:focus-visible > .roll .roll__in { transform: transl
 .sec-head__title { font-size: var(--fs-h2); font-weight: 800; letter-spacing: -0.06em; line-height: 0.9; }
 .sec-head__count { grid-column: 1 / -1; padding-bottom: 0.6em; }
 [data-wave] { cursor: default; }
+.sec-head__script { display: inline-block; font-size: 1.15em; line-height: 1; padding: 0 0.1em 0.1em 0.05em; }
 [data-wave] .ch { transform-origin: 50% 100%; }
 @media (min-width: 768px) {
   .sec-head { grid-template-columns: repeat(12, 1fr); column-gap: var(--col-gap); }
@@ -198,11 +204,14 @@ a:hover > .roll .roll__in, a:focus-visible > .roll .roll__in { transform: transl
 }
 .hero__meta { display: flex; justify-content: space-between; gap: 1rem; }
 .hero__title {
-  align-self: end; font-weight: 800; line-height: 0.86; letter-spacing: -0.055em;
+  align-self: end; font-weight: 800; line-height: 0.9; letter-spacing: -0.055em;
   font-size: clamp(3.4rem, 17vw, 18rem); margin-left: -0.04em;
 }
 .hero__line { display: block; will-change: transform; }
-.hero__line--outline { color: transparent; -webkit-text-stroke: max(1.5px, 0.012em) var(--c-black); letter-spacing: -0.025em; }
+.hero__line--outline { color: transparent; -webkit-text-stroke: max(1.5px, 0.012em) var(--c-black); letter-spacing: -0.02em; font-size: 0.74em; }
+.hero__line--script { font-size: 1.12em; line-height: 1.05; padding: 0.05em 0.04em 0.12em 0; }
+.hero__line--script .script { display: inline-block; padding: 0 0.12em 0 0.18em; }
+@media (min-width: 768px) { .hero__line--outline { font-size: 0.82em; } }
 .hero__line--outline .wd { padding-left: 0.04em; }
 .hero__line--right { text-align: right; }
 .hero__foot {
@@ -233,7 +242,7 @@ a:hover > .roll .roll__in, a:focus-visible > .roll .roll__in { transform: transl
   display: grid; place-items: center; border-radius: 50%;
 }
 .scroll-btn__ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 14s linear infinite; }
-.scroll-btn__ring text { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.12em; fill: var(--fg); text-transform: lowercase; }
+.scroll-btn__ring text { font-family: var(--f-mono); font-size: 11px; font-weight: 500; fill: var(--fg); }
 .scroll-btn__arrow {
   width: 3.6rem; height: 3.6rem; border-radius: 50%; display: grid; place-items: center;
   background: var(--c-black); color: var(--c-white); font-size: 1.5rem;
@@ -287,7 +296,7 @@ a:hover > .roll .roll__in, a:focus-visible > .roll .roll__in { transform: transl
   background: var(--c-white); color: var(--fg) !important; border: 1.5px solid var(--c-black);
   white-space: nowrap; font-size: 0.75rem;
 }
-.portrait__tag--a { left: -2%; top: 24%; display: inline-flex; align-items: center; gap: 0.45rem; text-transform: none; }
+.portrait__tag--a { left: -2%; top: 24%; display: inline-flex; align-items: center; gap: 0.45rem; text-transform: none !important; }
 .hand { width: 1.35em; height: 1.35em; fill: none; stroke: var(--c-black); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform-origin: 70% 90%; animation: wave-hand 2.6s ease-in-out infinite; }
 @keyframes wave-hand {
   0%, 55%, 100% { transform: rotate(0deg); }
@@ -365,14 +374,21 @@ a:hover > .roll .roll__in, a:focus-visible > .roll .roll__in { transform: transl
 }
 .hopper__head img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
 .hopper__fig { width: 100%; height: auto; overflow: visible; display: block; }
-.hopper__fig .limb-out { stroke: var(--c-black); stroke-width: 12; stroke-linecap: round; fill: none; }
-.hopper__fig .limb-in { stroke: var(--c-white); stroke-width: 6.5; stroke-linecap: round; fill: none; }
+.hopper__fig .limb-out { stroke: var(--c-black); stroke-width: 9; stroke-linecap: round; fill: none; }
+.hopper__fig .limb-in { stroke: var(--c-white); stroke-width: 4.6; stroke-linecap: round; fill: none; }
 .hopper__fig .limb-pants { stroke: var(--c-black); stroke-width: 9; stroke-linecap: round; fill: none; }
-.hopper__fig .torso { fill: var(--c-white); stroke: var(--c-black); stroke-width: 3; stroke-linejoin: round; }
+.hopper__fig .torso { fill: var(--c-white); stroke: var(--c-black); stroke-width: 2.6; stroke-linejoin: round; }
+.hopper__fig .hair { fill: var(--c-black); }
+.hopper__fig .tights { stroke: var(--c-black); stroke-width: 4.5; stroke-linecap: round; fill: none; }
+.hopper__fig .skirt__shape { fill: var(--c-accent); stroke: var(--c-black); stroke-width: 2.6; stroke-linejoin: round; }
+.hopper__fig .skirt__pleat { fill: none; stroke: var(--c-black); stroke-width: 1.2; stroke-linecap: round; opacity: 0.45; }
+.hopper__fig .belt { fill: var(--c-black); }
+.hopper__fig .bow { fill: var(--c-accent); stroke: var(--c-black); stroke-width: 1.2; stroke-linejoin: round; }
+.hopper__fig .bow-knot { fill: var(--c-black); }
 .hopper__fig .necklace { fill: none; stroke: var(--c-accent); stroke-width: 1.8; }
 .hopper__fig .pendant { fill: var(--c-accent); stroke: var(--c-black); stroke-width: 1; }
-.hopper__fig .handc, .hopper__fig .shoe { fill: var(--c-white); stroke: var(--c-black); stroke-width: 3; }
-.hopper__fig .shoe { fill: var(--c-black); }
+.hopper__fig .handc { fill: var(--c-white); stroke: var(--c-black); stroke-width: 2.4; }
+.hopper__fig .shoe { fill: var(--c-black); stroke: var(--c-black); stroke-width: 1.5; stroke-linejoin: round; }
 .hopper__shadow {
   position: absolute; left: 18%; right: 18%; bottom: -5px; height: 8px; border-radius: 50%;
   background: rgba(10, 10, 10, 0.18); z-index: -1;

@@ -24,7 +24,7 @@
   <!-- Tipografías -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 
   <link rel="stylesheet" href="./css/reset.css">
   <link rel="stylesheet" href="./css/tokens.css">
@@ -54,10 +54,10 @@
   <!-- Preloader: "portafolio" + contador 000 → 100 -->
   <div class="preloader" aria-hidden="true">
     <div class="preloader__top mono">
-      <span>natalia rincón</span>
+      <span class="keep-case">Natalia Rincón</span>
       <span>diseño gráfico — 2026</span>
     </div>
-    <p class="preloader__word"><span data-split="chars">portafolio</span></p>
+    <p class="preloader__word"><span data-split="chars">PORTAFOLIO</span></p>
     <div class="preloader__foot">
       <div class="preloader__bar"><span></span></div>
       <span class="preloader__num mono">000</span>
@@ -76,7 +76,7 @@
 
   <!-- Navegación -->
   <header class="nav">
-    <a class="nav__brand" href="#top" data-scroll>natalia rincón</a>
+    <a class="nav__brand script" href="#top" data-scroll>Natalia Rincón</a>
     <span class="nav__clock mono" aria-label="hora local"><span data-city></span> <time data-clock>--:--</time></span>
     <nav class="nav__links" aria-label="principal">
       <a href="#sobre-mi" data-scroll data-roll>sobre mí</a>
@@ -103,14 +103,14 @@
     <!-- ======================= HERO ======================= -->
     <section class="hero" id="top">
       <div class="hero__meta mono">
-        <span data-hero-meta data-scramble>(portafolio 2026)</span>
+        <span data-hero-meta data-scramble class="keep-case">(PORTAFOLIO 2026)</span>
         <span data-hero-meta data-scramble>técnico en diseño gráfico</span>
         <span data-hero-meta data-scramble class="hide-sm" data-city>bogotá, co</span>
       </div>
 
       <h1 class="hero__title" aria-label="Portafolio — Natalia Rincón">
-        <span class="hero__line hero__line--outline" data-hero-line><span data-split="chars">portafolio</span></span>
-        <span class="hero__line hero__line--right" data-hero-line><span data-split="chars">natalia rincón</span></span>
+        <span class="hero__line hero__line--outline" data-hero-line><span data-split="chars">PORTAFOLIO</span></span>
+        <span class="hero__line hero__line--right hero__line--script" data-hero-line><span class="script" data-write>Natalia Rincón</span></span>
       </h1>
 
       <div class="hero__foot">
@@ -123,10 +123,10 @@
           <span class="wavy__line">nada es permanente.</span>
           <span class="wavy__line">el diseño tampoco.</span>
         </p>
-        <a class="scroll-btn magnetic" href="#sobre-mi" data-scroll data-hero-meta data-cursor="bajar" aria-label="bajar a sobre mí">
+        <a class="scroll-btn magnetic" href="#sobre-mi" data-scroll data-hero-meta data-cursor="baja" aria-label="Baja a Sobre Natalia Rincón">
           <svg class="scroll-btn__ring" viewBox="0 0 120 120" aria-hidden="true">
             <defs><path id="ring" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-            <text><textPath href="#ring">desliza · conóceme · desliza · conóceme ·</textPath></text>
+            <text><textPath href="#ring" textLength="286" lengthAdjust="spacing">BAJA ✦ BAJA ✦ BAJA ✦ BAJA ✦</textPath></text>
           </svg>
           <span class="scroll-btn__arrow magnetic__inner" aria-hidden="true">↓</span>
         </a>
@@ -137,7 +137,7 @@
     <section class="about" id="sobre-mi" aria-labelledby="t-sobre">
       <header class="sec-head">
         <span class="mono sec-head__idx">(01)</span>
-        <h2 class="sec-head__title" id="t-sobre" data-wave><span data-split="chars">sobre natalia rincón</span></h2>
+        <h2 class="sec-head__title" id="t-sobre" data-wave aria-label="Sobre Natalia Rincón"><span data-split="chars">Sobre</span> <span class="script sec-head__script" data-write>Natalia Rincón</span></h2>
       </header>
 
       <div class="about__grid">
@@ -148,10 +148,10 @@
             <div class="portrait__img" data-portrait-img>
               <img src="./assets/img/natalia.webp" width="820" height="859" alt="Retrato ilustrado de Natalia Rincón" decoding="async">
             </div>
-            <span class="portrait__tag portrait__tag--a mono" aria-hidden="true"><svg class="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V10m0 0V5.5a1.5 1.5 0 0 1 3 0V12m0-2.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L3.3 16a1.6 1.6 0 0 1 2.5-2L7 15.2V11"/></svg> ¡hola, soy natalia!</span>
+            <span class="portrait__tag portrait__tag--a mono" aria-hidden="true"><svg class="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V10m0 0V5.5a1.5 1.5 0 0 1 3 0V12m0-2.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L3.3 16a1.6 1.6 0 0 1 2.5-2L7 15.2V11"/></svg> ¡Hola, soy Natalia!</span>
             <span class="portrait__tag portrait__tag--b mono" aria-hidden="true">diseño gráfico</span>
           </div>
-          <figcaption class="mono">laura natalia rincón sarmiento — <span data-city>bogotá, co</span></figcaption>
+          <figcaption class="mono keep-case">Laura Natalia Rincón Sarmiento — <span data-city>Medellín, Antioquia</span></figcaption>
         </figure>
 
         <div class="about__text">
@@ -190,13 +190,20 @@
               <img src="./assets/img/natalia-avatar.webp" width="280" height="295" alt="" loading="lazy" decoding="async">
             </div>
             <!-- Cuerpo dibujado (estilo garabato, paleta del sitio) -->
-            <svg class="hopper__fig" viewBox="0 0 100 96" aria-hidden="true">
-              <g class="leg leg--l"><path class="limb-out" d="M43 50 L40 80"/><path class="limb-pants" d="M43 50 L40 80"/><ellipse class="shoe" cx="37" cy="85" rx="8" ry="4.5"/></g>
-              <g class="leg leg--r"><path class="limb-out" d="M57 50 L60 80"/><path class="limb-pants" d="M57 50 L60 80"/><ellipse class="shoe" cx="63" cy="85" rx="8" ry="4.5"/></g>
-              <path class="torso" d="M30 10 Q50 2 70 10 L67 52 Q50 57 33 52 Z"/>
-              <path class="necklace" d="M42 9 Q50 21 58 9"/><circle class="pendant" cx="50" cy="17" r="2.4"/>
-              <g class="arm arm--l"><path class="limb-out" d="M31 13 L23 42"/><path class="limb-in" d="M31 13 L23 42"/><circle class="handc" cx="22" cy="46" r="5.2"/></g>
-              <g class="arm arm--r"><path class="limb-out" d="M69 13 L77 42"/><path class="limb-in" d="M69 13 L77 42"/><circle class="handc" cx="78" cy="46" r="5.2"/></g>
+            <svg class="hopper__fig" viewBox="0 0 100 112" aria-hidden="true">
+              <path class="hair" d="M31 2 Q28 22 30 44 Q50 50 70 44 Q72 22 69 2 Z"/>
+              <g class="leg leg--l"><path class="tights" d="M45 62 L43 94"/><path class="shoe" d="M37 96 Q38 92 43 92 Q47 92 47 96 Z"/></g>
+              <g class="leg leg--r"><path class="tights" d="M55 62 L57 94"/><path class="shoe" d="M53 96 Q53 92 57 92 Q62 92 63 96 Z"/></g>
+              <g class="skirt">
+                <path class="skirt__shape" d="M37 46 L63 46 Q72 58 80 72 Q50 82 20 72 Q28 58 37 46 Z"/>
+                <path class="skirt__pleat" d="M44 48 Q40 62 36 76 M50 48 L50 79 M56 48 Q60 62 64 76"/>
+              </g>
+              <path class="torso" d="M37 10 Q50 5 63 10 Q62 30 63 46 L37 46 Q38 30 37 10 Z"/>
+              <rect class="belt" x="36.5" y="43" width="27" height="4.5" rx="2"/>
+              <path class="bow" d="M50 45 L44.5 41.5 L44.5 49 Z M50 45 L55.5 41.5 L55.5 49 Z"/><circle class="bow-knot" cx="50" cy="45.2" r="1.6"/>
+              <path class="necklace" d="M43.5 9.5 Q50 19 56.5 9.5"/><circle class="pendant" cx="50" cy="15.5" r="2"/>
+              <g class="arm arm--l"><path class="limb-out" d="M38 13 L31 40"/><path class="limb-in" d="M38 13 L31 40"/><circle class="handc" cx="30" cy="43.5" r="4.2"/></g>
+              <g class="arm arm--r"><path class="limb-out" d="M62 13 L69 40"/><path class="limb-in" d="M62 13 L69 40"/><circle class="handc" cx="70" cy="43.5" r="4.2"/></g>
             </svg>
           </div>
           <span class="hopper__shadow"></span>
@@ -272,7 +279,7 @@
   </main>
 
   <footer class="footer">
-    <span class="mono">© <span data-year>2026</span> natalia rincón — fin.</span>
+    <span class="mono keep-case">© <span data-year>2026</span> Natalia Rincón — fin.</span>
     <button class="go magnetic" data-to-top>
       <span class="magnetic__inner">volver arriba <span class="go__arrow" aria-hidden="true">↑</span></span>
     </button>

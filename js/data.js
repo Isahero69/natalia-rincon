@@ -9,9 +9,9 @@
 window.SITE = {
   name: "Natalia Rincón",
   fullName: "Laura Natalia Rincón Sarmiento",
-  short: "natalia rincón",
+  short: "Natalia Rincón",
   role: "técnico en diseño gráfico",
-  city: "medellín, antioquia",
+  city: "Medellín, Antioquia",
   timezone: "America/Bogota",         // hora de Colombia
   email: "laura.natalia.rincon@gmail.com",
   phone: "3052017227",                // WhatsApp (Colombia, +57)

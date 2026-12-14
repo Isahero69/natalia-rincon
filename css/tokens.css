@@ -20,6 +20,9 @@
 
   /* Tipografía */
   --f-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  /* Letra caligráfica del nombre. Si se agrega el archivo de Moduley en assets/fonts/,
+     basta con declararlo en main.css (@font-face) y queda primera en la lista. */
+  --f-script: "Moduley", "Great Vibes", "Brush Script MT", cursive;
   --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
   --fs-mono: 0.75rem;

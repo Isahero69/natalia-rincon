@@ -79,11 +79,13 @@ window.ANIM = (function () {
       const chars = splitChars(l);
       tl.fromTo(chars, { yPercent: 110 }, { yPercent: 0, duration: 1.2, ease: EASE, stagger: 0.035 }, i * 0.12);
     });
+    tl.to("[data-hero-line] [data-write]", { clipPath: "inset(-40% -8% -40% -12%)", duration: 1.8, ease: "power2.inOut" }, 0.35);
     tl.fromTo(metas, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, ease: EASE, stagger: 0.06 }, 0.45);
   }
 
   function heroPrepare(reduce) {
     if (reduce) return;
+    gsap.set("[data-hero-line] [data-write]", { clipPath: "inset(-40% 100% -40% -12%)" });
     $$("[data-hero-line] [data-split='chars']").forEach((l) => gsap.set(splitChars(l), { yPercent: 110 }));
     gsap.set("[data-hero-meta]", { opacity: 0 });
   }
@@ -123,6 +125,16 @@ window.ANIM = (function () {
       gsap.fromTo(chars, { yPercent: 110 }, {
         yPercent: 0, duration: 1.2, ease: EASE, stagger: 0.03,
         scrollTrigger: { trigger: el, start: "top 92%", once: true },
+      });
+    });
+
+    // Nombre en caligrafía fuera del hero: se "escribe" al entrar en pantalla
+    $$("[data-write]", scope).forEach((el) => {
+      if (el.closest("[data-hero-line]")) return;
+      if (reduce) { gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.8, scrollTrigger: { trigger: el, start: "top 90%", once: true } }); return; }
+      gsap.fromTo(el, { clipPath: "inset(-40% 100% -40% -12%)" }, {
+        clipPath: "inset(-40% -8% -40% -12%)", duration: 1.6, ease: "power2.inOut",
+        scrollTrigger: { trigger: el, start: "top 88%", once: true },
       });
     });
 
@@ -506,12 +518,15 @@ window.ANIM = (function () {
     const head = $(".hopper__head", hopper);
     const armL = $(".arm--l", hopper), armR = $(".arm--r", hopper);
     const legL = $(".leg--l", hopper), legR = $(".leg--r", hopper);
-    gsap.set(armL, { svgOrigin: "31 13" }); gsap.set(armR, { svgOrigin: "69 13" });
-    gsap.set(legL, { svgOrigin: "43 50" }); gsap.set(legR, { svgOrigin: "57 50" });
+    const skirt = $(".skirt", hopper);
+    gsap.set(armL, { svgOrigin: "38 13" }); gsap.set(armR, { svgOrigin: "62 13" });
+    gsap.set(legL, { svgOrigin: "45 62" }); gsap.set(legR, { svgOrigin: "55 62" });
+    gsap.set(skirt, { svgOrigin: "50 46" });
 
     // Reposo: brazos y cabeza se mecen suavemente
     const idle = gsap.timeline({ repeat: -1, yoyo: true, paused: true, defaults: { duration: 1.2, ease: "sine.inOut" } })
-      .to(armL, { rotation: 8 }, 0).to(armR, { rotation: -8 }, 0).to(head, { rotation: 4, y: -2 }, 0);
+      .to(armL, { rotation: 8 }, 0).to(armR, { rotation: -8 }, 0).to(head, { rotation: 4, y: -2 }, 0)
+      .to(skirt, { rotation: 2.5, scaleX: 1.03 }, 0);
 
     // Saludo con la mano derecha
     const greet = () => gsap.timeline()
@@ -552,8 +567,10 @@ window.ANIM = (function () {
         .to(armR, { rotation: 28, duration: 0.14, ease: "power2.in" }, 0)
         .to(armL, { rotation: 150, duration: 0.3, ease: "power2.out" }, 0.14)                        // brazos arriba
         .to(armR, { rotation: -150, duration: 0.3, ease: "power2.out" }, 0.14)
-        .to(legL, { rotation: 28, duration: 0.3, ease: "power2.out" }, 0.14)                         // piernas abiertas
-        .to(legR, { rotation: -28, duration: 0.3, ease: "power2.out" }, 0.14)
+        .to(legL, { rotation: -14, duration: 0.3, ease: "power2.out" }, 0.14)                        // piernas recogidas
+        .to(legR, { rotation: -22, duration: 0.3, ease: "power2.out" }, 0.14)
+        .to(skirt, { scaleX: 1.18, scaleY: 0.86, rotation: -4 * dir, duration: 0.3, ease: "power2.out" }, 0.14) // la falda vuela
+        .to(skirt, { scaleX: 1, scaleY: 1, rotation: 0, duration: 0.7, ease: "elastic.out(1, 0.4)" }, 0.84)
         .to(head, { rotation: 8 * dir, duration: 0.3 }, 0.14)
         .to([armL, armR, legL, legR, head], { rotation: 0, duration: 0.3, ease: "power2.in" }, 0.55)
         .add(greet(), 1.05)
