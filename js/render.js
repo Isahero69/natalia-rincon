@@ -268,7 +268,7 @@
           </span>
         </a>
         <a class="go pager__prev magnetic" href="./proyecto.html?id=${encodeURIComponent(prev.slug)}" data-transition>
-          <span class="magnetic__inner"><span class="go__arrow go__arrow--back" aria-hidden="true">←</span> anterior: ${esc(prev.title)}</span>
+          <span class="magnetic__inner"><span class="go__arrow go__arrow--back" aria-hidden="true">←</span> anterior: <span class="keep-case">${esc(prev.title)}</span></span>
         </a>
       </nav>`;
   }

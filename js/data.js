@@ -54,7 +54,7 @@ window.PROGRAMS = [
 window.PROJECTS = [
   {
     slug: "identidad-corporativa",
-    title: "identidad corporativa",
+    title: "Identidad Corporativa",
     category: "branding",
     year: "2025",                       // TODO: año real
     client: "cliente por confirmar",    // TODO: cliente real
@@ -81,7 +81,7 @@ window.PROJECTS = [
   },
   {
     slug: "publicidad-pop",
-    title: "publicidad p.o.p.",
+    title: "Publicidad P.O.P.",
     category: "punto de venta",
     year: "2025",                       // TODO
     client: "cliente por confirmar",    // TODO
@@ -107,7 +107,7 @@ window.PROJECTS = [
   },
   {
     slug: "redes-sociales",
-    title: "redes sociales",
+    title: "Redes Sociales",
     category: "contenido digital",
     year: "2025",                       // TODO
     client: "cliente por confirmar",    // TODO
@@ -134,7 +134,7 @@ window.PROJECTS = [
   },
   {
     slug: "meta-ads",
-    title: "meta ads",
+    title: "Meta Ads",
     category: "publicidad digital",
     year: "2025",                       // TODO
     client: "cliente por confirmar",    // TODO
@@ -158,7 +158,7 @@ window.PROJECTS = [
   },
   {
     slug: "diseno-web",
-    title: "diseño web",
+    title: "Diseño Web",
     category: "wordpress",
     year: "2025",                       // TODO
     client: "cliente por confirmar",    // TODO
