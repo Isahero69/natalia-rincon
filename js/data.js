@@ -56,7 +56,6 @@ window.PROJECTS = [
     slug: "identidad-corporativa",
     title: "Identidad Corporativa",
     category: "branding",
-    year: "2025",                       // TODO: año real
     client: "cliente por confirmar",    // TODO: cliente real
     role: "identidad visual, manual de marca",
     glyph: "Aa",
@@ -83,7 +82,6 @@ window.PROJECTS = [
     slug: "publicidad-pop",
     title: "Publicidad P.O.P.",
     category: "punto de venta",
-    year: "2025",                       // TODO
     client: "cliente por confirmar",    // TODO
     role: "material publicitario, exhibición",
     glyph: "P.O.P",
@@ -109,7 +107,6 @@ window.PROJECTS = [
     slug: "redes-sociales",
     title: "Redes Sociales",
     category: "contenido digital",
-    year: "2025",                       // TODO
     client: "cliente por confirmar",    // TODO
     role: "diseño de contenido, parrillas",
     glyph: "@",
@@ -136,7 +133,6 @@ window.PROJECTS = [
     slug: "meta-ads",
     title: "Meta Ads",
     category: "publicidad digital",
-    year: "2025",                       // TODO
     client: "cliente por confirmar",    // TODO
     role: "anuncios, segmentación, pauta",
     glyph: "ads",
@@ -160,7 +156,6 @@ window.PROJECTS = [
     slug: "diseno-web",
     title: "Diseño Web",
     category: "wordpress",
-    year: "2025",                       // TODO
     client: "cliente por confirmar",    // TODO
     role: "edición, personalización, contenido",
     glyph: "www",
@@ -186,7 +181,7 @@ window.PROJECTS = [
    EXPERIENCIA PROFESIONAL
    Áreas tomadas del documento "Experiencia Profesional.docx".
    TODO: si se quieren mostrar empleos concretos, agregar
-   { period: "2023 — actual", role: "…", company: "…" } a cada área.
+   { role: "…", company: "…" } a cada área.
    ---------------------------------------------------------- */
 window.EXPERIENCE = [
   {

@@ -27,7 +27,7 @@
       <span class="cover__num mono">${pad(i + 1)}</span>
       <span class="cover__cat mono">${esc(p.category)}</span>
       <span class="cover__glyph">${esc(p.glyph || p.title)}</span>
-      <span class="cover__title mono">${esc(p.title)} — ${esc(p.year)}</span>
+      <span class="cover__title mono">${esc(p.title)}</span>
       <span class="cover__sq"></span>
     </div>`;
   }
@@ -101,7 +101,7 @@
     }).join("");
   }
 
-  /* ---------- Datos generales (correo, ciudad, año, redes) ---------- */
+  /* ---------- Datos generales (correo, ciudad, redes) ---------- */
   // Íconos de contacto: trazos SVG en currentColor (se ven nítidos en pantallas retina)
   const svg = (inner) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
   const ICONS = {
@@ -115,7 +115,6 @@
 
   function renderCommon() {
     $$("[data-city]").forEach((el) => (el.textContent = SITE.city || ""));
-    $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
     $$("[data-email]").forEach((a) => (a.href = "mailto:" + SITE.email));
     $$("[data-email-text]").forEach((el) => (el.textContent = SITE.email));
@@ -161,7 +160,6 @@
             <span class="work__num mono">${pad(i + 1)}</span>
             <span class="work__title"><span class="work__title-in">${esc(p.title)}</span></span>
             <span class="work__cat mono hide-sm">${esc(p.category)}</span>
-            <span class="work__year mono">(${esc(p.year)})</span>
             <span class="work__arrow" aria-hidden="true">→</span>
             <span class="work__thumb" aria-hidden="true">${coverHTML(p, i)}</span>
           </a>
@@ -230,7 +228,6 @@
         <div class="project__meta mono">
           <span data-fade>proyecto ${pad(i + 1)} / ${pad(PROJECTS.length)}</span>
           <span data-fade>${esc(p.category)}</span>
-          <span data-fade>(${esc(p.year)})</span>
         </div>
         <h1 class="project__title" data-design="underline" data-design-name="${esc(p.id)}" aria-label="${esc(p.title)}"><span data-split="chars">${esc(p.title)}</span></h1>
         <p class="project__summary" data-split="lines">${esc(p.summary)}</p>
@@ -244,7 +241,6 @@
         <dl class="project__facts">
           <div data-fade><dt class="mono">cliente</dt><dd>${esc(p.client)}</dd></div>
           <div data-fade><dt class="mono">rol</dt><dd>${esc(p.role)}</dd></div>
-          <div data-fade><dt class="mono">año</dt><dd>${esc(p.year)}</dd></div>
           <div data-fade><dt class="mono">categoría</dt><dd>${esc(p.category)}</dd></div>
         </dl>
         <div class="project__desc">
