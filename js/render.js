@@ -102,6 +102,17 @@
   }
 
   /* ---------- Datos generales (correo, ciudad, año, redes) ---------- */
+  // Íconos de contacto: trazos SVG en currentColor (se ven nítidos en pantallas retina)
+  const svg = (inner) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+  const ICONS = {
+    mail: svg('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.5 6.8 12 13l8.5-6.2"/>'),
+    whatsapp: svg('<path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z"/>' +
+      '<path stroke="none" fill="currentColor" transform="translate(7.1 7.1) scale(0.41)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>'),
+    linkedin: svg('<rect x="2.8" y="2.8" width="18.4" height="18.4" rx="3.6"/><path d="M8 10.6v6"/><path d="M11.6 16.6v-6M11.6 13.4a2.6 2.6 0 0 1 5.2 0v3.2"/><circle cx="8" cy="7.6" r="0.6" fill="currentColor"/>'),
+    instagram: svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/>'),
+    link: svg('<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>'),
+  };
+
   function renderCommon() {
     $$("[data-city]").forEach((el) => (el.textContent = SITE.city || ""));
     $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -109,13 +120,27 @@
     $$("[data-email]").forEach((a) => (a.href = "mailto:" + SITE.email));
     $$("[data-email-text]").forEach((el) => (el.textContent = SITE.email));
 
+    // Contacto: una tarjeta por canal (correo, WhatsApp y redes con URL), cada una con su ícono vectorial
     const social = $("[data-social]");
     if (social) {
-      const wa = SITE.phone ? `<li><a class="magnetic" href="https://wa.me/57${SITE.phone.replace(/\D/g, "")}" target="_blank" rel="noopener noreferrer"><span class="magnetic__inner">whatsapp ${esc(SITE.phone)} <span aria-hidden="true">↗</span></span></a></li>` : "";
-      social.innerHTML = wa + (SITE.social || [])
-        .filter((s) => s.url)
-        .map((s) => `<li><a class="magnetic" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><span class="magnetic__inner">${esc(s.label)} <span aria-hidden="true">↗</span></span></a></li>`)
-        .join("");
+      const phone = (SITE.phone || "").replace(/\D/g, "");
+      const pretty = phone.length === 10 ? `${phone.slice(0, 3)} ${phone.slice(3, 6)} ${phone.slice(6)}` : phone;
+      const NAMES = { linkedin: "LinkedIn", instagram: "Instagram", behance: "Behance" };
+      const VALUES = { linkedin: SITE.fullName || SITE.name };
+      const items = [];
+      if (SITE.email) items.push({ icon: "mail", label: "Correo", value: SITE.email, href: "mailto:" + SITE.email, ext: false, cursor: "escribir" });
+      if (phone) items.push({ icon: "whatsapp", label: "WhatsApp", value: pretty, href: "https://wa.me/57" + phone, ext: true, cursor: "chatear" });
+      (SITE.social || []).filter((s) => s.url).forEach((s) => {
+        const key = s.label.toLowerCase();
+        items.push({ icon: key, label: NAMES[key] || s.label, value: VALUES[key] || s.handle || s.label, href: s.url, ext: true, cursor: "abrir" });
+      });
+      social.innerHTML = items.map((it) => `
+        <li><a class="channel" href="${esc(it.href)}" data-cursor="${it.cursor}"${it.ext ? ' target="_blank" rel="noopener noreferrer"' : ""}>
+          <span class="channel__icon" aria-hidden="true">${ICONS[it.icon] || ICONS.link}</span>
+          <span class="channel__arrow" aria-hidden="true">↗</span>
+          <span class="channel__label mono">${esc(it.label)}</span>
+          <span class="channel__value">${esc(it.value)}</span>
+        </a></li>`).join("");
     }
 
     // CV: el botón solo aparece si hay una ruta configurada en data.js

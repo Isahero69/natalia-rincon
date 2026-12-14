@@ -267,14 +267,27 @@ window.ANIM = (function () {
   /* ---------- Contacto: el panel blanco se expande al entrar ---------- */
   function contactPanel(reduce) {
     const c = $(".contact");
-    if (!c || reduce) return;
+    if (!c) return;
+    // "¡" y "!" en lila, dando saltitos de emoción
+    const t = $(".contact__title [data-split]");
+    const chars = t ? splitChars(t) : [];
+    const bangs = chars.length > 1 ? [chars[0], chars[chars.length - 1]] : [];
+    bangs.forEach((b) => b.classList.add("ch--bang"));
+    if (reduce) return;
+    if (bangs.length) {
+      gsap.timeline({ repeat: -1, repeatDelay: 1.6, delay: 1 })
+        .to(bangs, { scale: 1.35, rotation: (k) => (k ? 16 : -16), yPercent: -14, duration: 0.22, ease: "power2.out", stagger: 0.08 })
+        .to(bangs, { scale: 1, rotation: 0, yPercent: 0, duration: 0.9, ease: "elastic.out(1.1, 0.35)", stagger: 0.08 })
+        .to(bangs, { rotation: (k) => (k ? -10 : 10), duration: 0.12, ease: "power1.inOut", yoyo: true, repeat: 3, stagger: 0.08 }, "+=0.3");
+    }
     gsap.fromTo(c, { clipPath: "inset(6% 4% 0% 4%)" }, {
       clipPath: "inset(0% 0% 0% 0%)", ease: "none",
       scrollTrigger: { trigger: c, start: "top bottom", end: "top 30%", scrub: true },
     });
-    gsap.fromTo(".contact__mail", { yPercent: 40, opacity: 0 }, {
-      yPercent: 0, opacity: 1, duration: 1.2, ease: EASE,
-      scrollTrigger: { trigger: ".contact__mail", start: "top 92%", once: true },
+    const cards = $$(".channel", c);
+    if (cards.length) gsap.fromTo(cards, { y: 60, opacity: 0, rotation: (k) => (k % 2 ? 3 : -3) }, {
+      y: 0, opacity: 1, rotation: 0, duration: 1.1, ease: "back.out(1.6)", stagger: 0.12,
+      scrollTrigger: { trigger: ".channels", start: "top 92%", once: true },
     });
   }
 

@@ -36,6 +36,7 @@ window.PROGRAMS = [
   { code: "ID", name: "InDesign", uses: ["Libros", "Revistas", "Documentos"] },
   { code: "CA", name: "Canva", uses: ["Publicaciones para Instagram y Facebook", "Presentaciones", "Catálogos digitales"] },
   { code: "CC", name: "CapCut", uses: ["Edición de videos y reels", "Efectos y transiciones"] },
+  { code: "PR", name: "Premiere Pro", uses: ["Edición de videos"] },
   { code: "WP", name: "WordPress", uses: ["Edición de contenido", "Personalización de páginas", "Organización visual"] },
   { code: "MA", name: "Meta Ads Manager", uses: ["Configuración de campañas", "Segmentación de públicos", "Creación de anuncios", "Pauta digital"] },
 ];
