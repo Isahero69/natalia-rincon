@@ -47,17 +47,21 @@ window.ANIM = (function () {
     const num = $(".preloader__num", pre);
     const bar = $(".preloader__bar span", pre);
     const counter = { v: 0 };
+    const word = $(".preloader__word [data-split='chars']", pre);
+    const chars = word ? splitChars(word) : [];
     const tl = gsap.timeline({
       onComplete: () => { pre.remove(); },
     });
+    if (chars.length) tl.fromTo(chars, { yPercent: 110 }, { yPercent: 0, duration: 1, ease: EASE, stagger: 0.05 }, 0);
     tl.to(counter, {
       v: 100, duration: 1.8, ease: "power2.inOut",
       onUpdate: () => {
         num.textContent = String(Math.round(counter.v)).padStart(3, "0");
         bar.style.transform = `scaleX(${counter.v / 100})`;
       },
-    })
-      .to(".preloader__count, .preloader__top, .preloader__bar", { yPercent: -40, opacity: 0, duration: 0.6, ease: "power3.in" }, "+=0.1")
+    }, 0)
+      .to(chars, { yPercent: -110, duration: 0.6, ease: "power3.in", stagger: 0.025 }, "+=0.05")
+      .to(".preloader__top, .preloader__foot", { opacity: 0, duration: 0.4 }, "<")
       .to(pre, { clipPath: "inset(0 0 100% 0)", duration: 1.1, ease: "expo.inOut" }, "-=0.2")
       .add(onDone, "-=0.75");
   }
@@ -113,7 +117,7 @@ window.ANIM = (function () {
     });
 
     $$("[data-split='chars']", scope).forEach((el) => {
-      if (el.closest("[data-hero-line]")) return;
+      if (el.closest("[data-hero-line]") || el.closest(".preloader")) return;
       if (reduce) { gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.8 }); return; }
       const chars = splitChars(el);
       gsap.fromTo(chars, { yPercent: 110 }, {
@@ -310,7 +314,223 @@ window.ANIM = (function () {
     });
   }
 
+
+  /* ==========================================================
+     Palabras secundarias con vida propia
+     ========================================================== */
+
+  // Palabra rotativa del hero (resaltado lila que cambia de ancho)
+  function rotator(reduce) {
+    $$("[data-rotator]").forEach((box) => {
+      const words = $$(".rotator__word", box);
+      if (words.length < 2) return;
+      let i = 0;
+      const fit = (el) => (box.style.width = el.offsetWidth + parseFloat(getComputedStyle(box).paddingLeft) * 2 + "px");
+      gsap.set(words, { yPercent: (k) => (k === 0 ? 0 : 110) });
+      fit(words[0]);
+      window.addEventListener("resize", () => fit(words[i]));
+      if (reduce) return;
+      const next = () => {
+        const cur = words[i]; i = (i + 1) % words.length; const nw = words[i];
+        gsap.to(cur, { yPercent: -110, duration: 0.7, ease: "expo.inOut" });
+        gsap.fromTo(nw, { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: "expo.inOut" });
+        fit(nw);
+      };
+      gsap.delayedCall(2.2, function loop() { next(); gsap.delayedCall(2.2, loop); });
+    });
+  }
+
+  // Texto que se "revuelve" al pasar el cursor (solo nodos de texto: conserva <br> y <span>)
+  function scramble(reduce) {
+    if (reduce) return;
+    const glyphs = "abcdefghijklmnñopqrstuvwxyz0123456789/*+—";
+    $$("[data-scramble]").forEach((el) => {
+      let running = false;
+      const run = () => {
+        if (running) return; running = true;
+        const nodes = [];
+        const walk = (n) => n.childNodes.forEach((c) => (c.nodeType === 3 ? nodes.push(c) : walk(c)));
+        walk(el);
+        const orig = nodes.map((n) => n.nodeValue);
+        const state = { p: 0 };
+        gsap.to(state, {
+          p: 1, duration: 0.6, ease: "none",
+          onUpdate: () => nodes.forEach((n, k) => {
+            const s = orig[k];
+            const done = Math.floor(s.length * state.p);
+            n.nodeValue = s.slice(0, done) + s.slice(done).replace(/\S/g, () => glyphs[(Math.random() * glyphs.length) | 0]);
+          }),
+          onComplete: () => { nodes.forEach((n, k) => (n.nodeValue = orig[k])); running = false; },
+        });
+      };
+      el.addEventListener("pointerenter", run);
+    });
+  }
+
+  // Enlaces de navegación con texto que rueda (doble línea)
+  function rollLinks() {
+    $$("[data-roll]").forEach((a) => {
+      const t = a.textContent.trim();
+      a.setAttribute("aria-label", t);
+      a.innerHTML = `<span class="roll" aria-hidden="true"><span class="roll__in"><span>${t}</span><span>${t}</span></span></span>`;
+    });
+  }
+
+  // Títulos que ondulan al pasar el cursor
+  function waveTitles(reduce) {
+    if (reduce) return;
+    $$("[data-wave]").forEach((h) => {
+      const chars = () => $$(".ch", h);
+      let busy = false;
+      h.addEventListener("pointerenter", () => {
+        if (busy || !chars().length) return; busy = true;
+        gsap.timeline({ onComplete: () => (busy = false) })
+          .to(chars(), { yPercent: -18, rotation: (k) => (k % 2 ? 4 : -4), duration: 0.28, ease: "power2.out", stagger: 0.025 })
+          .to(chars(), { yPercent: 0, rotation: 0, duration: 0.7, ease: "elastic.out(1, 0.4)", stagger: 0.025 }, 0.2);
+      });
+    });
+  }
+
+  // Cualidades: flotan solas y reaccionan al cursor
+  function traits(reduce) {
+    const items = $$("[data-trait]");
+    if (!items.length || reduce) return;
+    items.forEach((el, k) => {
+      gsap.to(el, { y: k % 2 ? -4 : 4, rotation: k % 2 ? 1.5 : -1.5, duration: 2.4 + k * 0.3, ease: "sine.inOut", yoyo: true, repeat: -1, delay: k * 0.2 });
+      el.addEventListener("pointerenter", () => gsap.to(el, { scale: 1.08, rotation: gsap.utils.random(-6, 6), duration: 0.5, ease: "back.out(3)", overwrite: "auto" }));
+      el.addEventListener("pointerleave", () => gsap.to(el, { scale: 1, duration: 0.6, ease: "elastic.out(1, 0.4)" }));
+    });
+  }
+
+  /* ---------- Retrato: entrada, respiración y giro 3D suave ---------- */
+  function portrait(reduce) {
+    const fig = $("[data-portrait]");
+    if (!fig) return;
+    const img = $("[data-portrait-img]", fig);
+    const blob = $(".portrait__blob", fig);
+    const tags = $$(".portrait__tag", fig);
+    if (reduce) {
+      gsap.fromTo(fig, { opacity: 0 }, { opacity: 1, duration: 0.8, scrollTrigger: { trigger: fig, start: "top 85%", once: true } });
+      return;
+    }
+    const tl = gsap.timeline({ scrollTrigger: { trigger: fig, start: "top 80%", once: true } });
+    tl.fromTo(blob, { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: "expo.out" })
+      .fromTo(img, { yPercent: 18, opacity: 0, scale: 0.92 }, { yPercent: 0, opacity: 1, scale: 1, duration: 1.3, ease: "expo.out" }, 0.15)
+      .fromTo(tags, { scale: 0, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.9, ease: "back.out(2.2)", stagger: 0.15 }, 0.6);
+
+    // Respiración: un vaivén lento y elegante
+    gsap.to(img, { y: -12, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    tags.forEach((t, k) => gsap.to(t, { y: k ? 8 : -8, x: k ? -4 : 4, duration: 2.6 + k, ease: "sine.inOut", yoyo: true, repeat: -1 }));
+
+    // Giro 3D sutil siguiendo el cursor
+    const rx = gsap.quickTo(img, "rotationX", { duration: 0.8, ease: "power3.out" });
+    const ry = gsap.quickTo(img, "rotationY", { duration: 0.8, ease: "power3.out" });
+    const bx = gsap.quickTo(blob, "x", { duration: 1.2, ease: "power3.out" });
+    const by = gsap.quickTo(blob, "y", { duration: 1.2, ease: "power3.out" });
+    const area = fig.closest("section") || fig;
+    area.addEventListener("pointermove", (e) => {
+      const r = fig.getBoundingClientRect();
+      const nx = (e.clientX - (r.left + r.width / 2)) / r.width;
+      const ny = (e.clientY - (r.top + r.height / 2)) / r.height;
+      ry(gsap.utils.clamp(-9, 9, nx * 14)); rx(gsap.utils.clamp(-7, 7, -ny * 10));
+      bx(-nx * 24); by(-ny * 18);
+    });
+    area.addEventListener("pointerleave", () => { rx(0); ry(0); bx(0); by(0); });
+  }
+
+  /* ---------- Programas: Natalia salta de ícono en ícono ---------- */
+  function programs(reduce) {
+    const stage = $("[data-programs]");
+    const hopper = $("[data-hopper]");
+    const list = $("[data-programs-list]");
+    if (!stage || !hopper || !list) return;
+    const items = $$(".prog", list);
+    if (!items.length) return;
+    const body = $(".hopper__body", hopper);
+    let current = -1, auto = null, paused = false, inView = false, jumping = null;
+
+    const target = (i) => {
+      const icon = $(".prog__icon", items[i]);
+      const s = stage.getBoundingClientRect(), r = icon.getBoundingClientRect();
+      return { x: r.left - s.left + r.width / 2 - hopper.offsetWidth / 2, y: r.top - s.top - hopper.offsetHeight + 6 };
+    };
+
+    const showUses = (i) => {
+      items.forEach((it, k) => it.classList.toggle("is-active", k === i));
+      list.classList.add("is-live");
+      const uses = $$(".prog__uses li", items[i]);
+      gsap.fromTo(uses, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: reduce ? 0.2 : 0.5, ease: "power3.out", stagger: reduce ? 0 : 0.07 });
+      const icon = $(".prog__icon", items[i]);
+      if (!reduce) gsap.fromTo(icon, { scaleY: 0.82, scaleX: 1.08 }, { scaleY: 1, scaleX: 1, duration: 0.8, ease: "elastic.out(1, 0.35)" });
+    };
+
+    const go = (i, instant = false) => {
+      if (i === current && !instant) return;
+      const p = target(i);
+      if (jumping) jumping.kill();
+      if (instant || reduce || current < 0) {
+        gsap.set(hopper, { x: p.x, y: p.y, opacity: 1 });
+        if (current < 0 && !reduce) gsap.fromTo(hopper, { opacity: 0, y: p.y - 60 }, { opacity: 1, y: p.y, duration: 0.8, ease: "bounce.out" });
+        current = i; showUses(i); return;
+      }
+      const from = { x: gsap.getProperty(hopper, "x"), y: gsap.getProperty(hopper, "y") };
+      const peak = Math.min(from.y, p.y) - Math.max(70, Math.abs(p.x - from.x) * 0.25);
+      const dir = p.x >= from.x ? 1 : -1;
+      current = i;
+      jumping = gsap.timeline()
+        .to(body, { scaleY: 0.82, scaleX: 1.1, duration: 0.14, ease: "power2.in" })                  // se agacha
+        .to(body, { scaleY: 1.08, scaleX: 0.94, rotation: 14 * dir, duration: 0.25, ease: "power2.out" })
+        .to(hopper, { x: p.x, duration: 0.7, ease: "power1.inOut" }, 0.14)
+        .to(hopper, { y: peak, duration: 0.35, ease: "power2.out" }, 0.14)
+        .to(hopper, { y: p.y, duration: 0.35, ease: "power2.in" }, 0.49)
+        .to(body, { rotation: 0, duration: 0.3, ease: "power2.out" }, 0.55)
+        .to(body, { scaleY: 0.8, scaleX: 1.14, duration: 0.1, ease: "power2.out" }, 0.84)        // aterriza
+        .add(() => showUses(i), 0.84)
+        .to(body, { scaleY: 1, scaleX: 1, duration: 0.6, ease: "elastic.out(1, 0.35)" }, 0.94);
+    };
+
+    // Primera aparición: espera a que los íconos terminen de entrar
+    let entered = false;
+    const enter = () => {
+      inView = true;
+      if (entered) return;
+      entered = true;
+      gsap.delayedCall(reduce ? 0 : 1.1, () => { go(0, true); startAuto(); });
+    };
+
+    const startAuto = () => {
+      if (auto || reduce) return;
+      auto = setInterval(() => { if (!paused && inView) go((current + 1) % items.length); }, 3000);
+    };
+
+    // Clic en un ícono: salta hasta él y pausa el recorrido automático un momento
+    list.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-prog-btn]");
+      if (!b) return;
+      go(+b.dataset.progBtn);
+      paused = true; clearTimeout(go._t); go._t = setTimeout(() => (paused = false), 7000);
+    });
+
+    ScrollTrigger.create({
+      trigger: stage, start: "top 75%", end: "bottom 20%",
+      onEnter: () => enter(),
+      onEnterBack: () => enter(),
+      onLeave: () => (inView = false),
+      onLeaveBack: () => (inView = false),
+    });
+
+    // Reubicar al cambiar el tamaño de la ventana
+    window.addEventListener("resize", () => { if (current >= 0) { if (jumping) jumping.kill(); gsap.set(body, { scale: 1, rotation: 0 }); const p = target(current); gsap.set(hopper, { x: p.x, y: p.y, opacity: 1 }); } });
+
+    // Entrada escalonada de los íconos
+    gsap.fromTo($$(".prog__icon", list), { y: reduce ? 0 : 40, opacity: 0 }, {
+      y: 0, opacity: 1, duration: 0.9, ease: "back.out(1.8)", stagger: 0.08,
+      scrollTrigger: { trigger: list, start: "top 85%", once: true },
+    });
+  }
+
   return {
+    rotator, scramble, rollLinks, waveTitles, traits, portrait, programs,
     splitChars, splitLines, preloader, heroPrepare, heroIntro, heroScroll,
     textReveals, imageReveals, rowReveals, workPreview, marquee, contactPanel,
     magnetic, curtainIn, curtainOut,

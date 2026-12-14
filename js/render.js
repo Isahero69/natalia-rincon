@@ -8,7 +8,7 @@
   const SITE = window.SITE || {};
   const PROJECTS = window.PROJECTS || [];
   const EXPERIENCE = window.EXPERIENCE || [];
-  const TOOLS = window.TOOLS || [];
+  const PROGRAMS_LIST = window.PROGRAMS || [];
 
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
@@ -111,11 +111,11 @@
 
     const social = $("[data-social]");
     if (social) {
-      social.innerHTML = (SITE.social || [])
+      const wa = SITE.phone ? `<li><a class="magnetic" href="https://wa.me/57${SITE.phone.replace(/\D/g, "")}" target="_blank" rel="noopener noreferrer"><span class="magnetic__inner">whatsapp ${esc(SITE.phone)} <span aria-hidden="true">↗</span></span></a></li>` : "";
+      social.innerHTML = wa + (SITE.social || [])
         .filter((s) => s.url)
         .map((s) => `<li><a class="magnetic" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><span class="magnetic__inner">${esc(s.label)} <span aria-hidden="true">↗</span></span></a></li>`)
-        .join("") +
-        (SITE.phone ? `<li><a class="magnetic" href="https://wa.me/${SITE.phone.replace(/\D/g, "")}" target="_blank" rel="noopener noreferrer"><span class="magnetic__inner">whatsapp <span aria-hidden="true">↗</span></span></a></li>` : "");
+        .join("");
     }
 
     // CV: el botón solo aparece si hay una ruta configurada en data.js
@@ -161,8 +161,17 @@
         </li>`).join("");
     }
 
-    const tools = $("[data-tools]");
-    if (tools) tools.innerHTML = TOOLS.map((t) => `<li>${esc(t)}</li>`).join("");
+    const progs = $("[data-programs-list]");
+    if (progs) {
+      progs.innerHTML = PROGRAMS_LIST.map((p, i) => `
+        <li class="prog" data-prog="${i}">
+          <button class="prog__icon" type="button" data-prog-btn="${i}" aria-label="ver para qué uso ${esc(p.name)}" data-cursor="saltar">${esc(p.code)}</button>
+          <div class="prog__info">
+            <h3 class="prog__name">${esc(p.name)}</h3>
+            <ul class="prog__uses">${p.uses.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>
+          </div>
+        </li>`).join("");
+    }
   }
 
   /* ---------- Página de proyecto ---------- */
@@ -173,7 +182,7 @@
     const i = PROJECTS.findIndex((p) => p.slug === id);
 
     if (i < 0) {
-      document.title = "proyecto no encontrado — Laura Rincón";
+      document.title = "proyecto no encontrado — Natalia Rincón";
       root.innerHTML = `<section class="project__head">
         <div class="project__meta mono"><span>error</span><span>—</span></div>
         <h1 class="project__title"><span data-split="chars">no existe.</span></h1>
@@ -184,7 +193,8 @@
 
     const p = PROJECTS[i];
     const next = PROJECTS[(i + 1) % PROJECTS.length];
-    document.title = `${p.title} — Laura Natalia Rincón Sarmiento`;
+    const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
+    document.title = `${p.title} — Natalia Rincón`;
     const md = $('meta[name="description"]');
     if (md) md.setAttribute("content", `${p.title}: ${p.summary}`);
 
@@ -224,10 +234,16 @@
         <div class="gallery">${galleryHTML(p)}</div>
       </section>
 
-      <nav class="project__next" aria-label="siguiente proyecto">
-        <a href="./proyecto.html?id=${encodeURIComponent(next.slug)}" data-transition data-cursor="siguiente">
-          <span class="mono">siguiente proyecto →</span>
-          <span class="project__next-title"><span data-split="lines">${esc(next.title)}</span></span>
+      <nav class="pager" aria-label="otros proyectos">
+        <a class="pager__next" href="./proyecto.html?id=${encodeURIComponent(next.slug)}" data-transition data-cursor="siguiente">
+          <span class="mono">siguiente proyecto — ${pad(((i + 1) % PROJECTS.length) + 1)} / ${pad(PROJECTS.length)}</span>
+          <span class="pager__row">
+            <span class="pager__title">${esc(next.title)}</span>
+            <span class="pager__circle" aria-hidden="true">→</span>
+          </span>
+        </a>
+        <a class="go pager__prev magnetic" href="./proyecto.html?id=${encodeURIComponent(prev.slug)}" data-transition>
+          <span class="magnetic__inner"><span class="go__arrow go__arrow--back" aria-hidden="true">←</span> anterior: ${esc(prev.title)}</span>
         </a>
       </nav>`;
   }

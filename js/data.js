@@ -7,23 +7,38 @@
    ========================================================== */
 
 window.SITE = {
-  name: "Laura Natalia Rincón Sarmiento",
-  short: "laura rincón",
-  role: "diseñadora gráfica",
+  name: "Natalia Rincón",
+  fullName: "Laura Natalia Rincón Sarmiento",
+  short: "natalia rincón",
+  role: "técnico en diseño gráfico",
   city: "bogotá, co",                 // TODO: confirmar ciudad
-  timezone: "America/Bogota",         // TODO: ajustar si cambia la ciudad
-  email: "hola@ejemplo.com",          // TODO: correo real
-  phone: "",                          // TODO: opcional, p. ej. "+57 300 000 0000"
+  timezone: "America/Bogota",
+  email: "laura.natalia.rincon@gmail.com",
+  phone: "3052017227",                // WhatsApp (Colombia, +57)
   // TODO: copiar el PDF a assets/cv/ y poner aquí "./assets/cv/CV_Laura_Rincon.pdf".
   // Mientras esté vacío, el botón "descargar cv" no se muestra.
   cv: "",
   social: [
-    // TODO: enlaces reales (dejar url vacía oculta la red)
-    { label: "behance", url: "https://www.behance.net/" },
-    { label: "instagram", url: "https://www.instagram.com/" },
-    { label: "linkedin", url: "https://www.linkedin.com/" },
+    // TODO: pegar los enlaces reales (url vacía = la red no se muestra)
+    { label: "behance", url: "" },
+    { label: "instagram", url: "" },
+    { label: "linkedin", url: "" },
   ],
 };
+
+/* ----------------------------------------------------------
+   PROGRAMAS — sección "programas ¡y para qué los uso!"
+   code: letras del ícono · uses: lista que aparece al "aterrizar"
+   ---------------------------------------------------------- */
+window.PROGRAMS = [
+  { code: "Ai", name: "illustrator", uses: ["ilustraciones", "logos", "stickers", "íconos", "afiches", "publicidad p.o.p.", "infografías", "presentaciones", "documentos", "publicaciones rr.ss."] },
+  { code: "Ps", name: "photoshop", uses: ["ilustraciones", "arte conceptual", "collages", "edición de fotos"] },
+  { code: "Id", name: "indesign", uses: ["libros", "revistas", "documentos"] },
+  { code: "Ca", name: "canva", uses: ["logotipos", "publicaciones para instagram y facebook", "tarjetas de presentación", "pendones y flyers", "presentaciones", "identidad corporativa"] },
+  { code: "Cc", name: "capcut", uses: ["edición de video", "videos y reels", "efectos y transiciones"] },
+  { code: "Wp", name: "wordpress", uses: ["edición de contenido", "personalización de páginas", "organización visual"] },
+  { code: "Ma", name: "meta ads manager", uses: ["configuración de campañas", "segmentación de públicos", "creación de anuncios", "pauta digital"] },
+];
 
 /* ----------------------------------------------------------
    PROYECTOS
@@ -195,5 +210,3 @@ window.EXPERIENCE = [
   },
 ];
 
-/* Herramientas — TODO: confirmar la lista real */
-window.TOOLS = ["illustrator", "photoshop", "indesign", "canva", "wordpress", "meta ads manager"];

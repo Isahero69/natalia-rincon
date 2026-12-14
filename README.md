@@ -1,7 +1,10 @@
-# Portafolio — Laura Natalia Rincón Sarmiento
+# Portafolio — Natalia Rincón
 
-Portafolio web de **Laura Natalia Rincón Sarmiento**, diseñadora gráfica.
-Dirección de arte "nihilismo limpio": tipografía gigante, retícula visible, mucho vacío y un único acento lila.
+Portafolio web de **Natalia Rincón** (Laura Natalia Rincón Sarmiento), técnico en diseño gráfico.
+Fondo blanco, tipografía gigante, ondas de fondo animadas, un único acento lila y una sección de
+programas donde Natalia "salta" de ícono en ícono mostrando para qué usa cada uno.
+
+**Sitio publicado:** https://isahero69.github.io/portafolio-laura-rincon/
 
 - HTML + CSS + JavaScript puro, **sin compilación**.
 - Animaciones con [GSAP](https://gsap.com) + ScrollTrigger y scroll suave con [Lenis](https://lenis.darkroom.engineering) (por CDN, versiones fijadas).
@@ -26,10 +29,10 @@ Todo el contenido está en **`js/data.js`**:
 
 | Qué | Dónde |
 |---|---|
-| Correo, ciudad, redes, teléfono, CV | `window.SITE` |
+| Correo, ciudad, redes, WhatsApp, CV | `window.SITE` |
+| Programas y sus usos | `window.PROGRAMS` |
 | Proyectos | `window.PROJECTS` |
 | Experiencia profesional | `window.EXPERIENCE` |
-| Herramientas | `window.TOOLS` |
 
 Los valores marcados con `TODO` son datos de ejemplo y deben reemplazarse por los reales.
 
@@ -60,10 +63,11 @@ proyecto.html     detalle de proyecto (lee ?id=slug)
 css/              reset, tokens (variables) y estilos
 js/data.js        contenido editable
 js/render.js      construye el HTML desde data.js
-js/animations.js  animaciones GSAP
+js/animations.js  animaciones GSAP (preloader, textos, retrato, programas…)
+js/waves.js       ondas animadas del fondo (canvas)
 js/cursor.js      cursor personalizado
 js/main.js        inicialización (Lenis, transiciones, menú, reloj)
-assets/           foto, imagen para redes (og.jpg), favicon, cv
+assets/           retrato (natalia.webp), avatar, imagen para redes (og.jpg), favicon, cv
 ```
 
 ## Publicar cambios (GitHub Pages)

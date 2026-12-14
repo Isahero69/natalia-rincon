@@ -1,39 +1,41 @@
 /* ==========================================================
    tokens.css — variables de diseño (color, tipo, espacio, movimiento)
    Paleta cerrada: solo estos cuatro colores y sus transparencias.
+   Tema claro: fondo blanco, texto negro, acento lila.
    ========================================================== */
 :root {
-  /* Color */
+  /* Paleta */
   --c-black: #0a0a0a;
   --c-white: #ffffff;
   --c-accent: #ce94f7;
   --c-gray: #b0b0b0;
 
-  /* Transparencias permitidas de la misma paleta */
-  --c-line: rgba(176, 176, 176, 0.2);   /* retícula y bordes de 1px */
-  --c-line-strong: rgba(176, 176, 176, 0.45);
-  --c-ink-soft: rgba(10, 10, 10, 0.68); /* texto secundario sobre blanco (AA) */
+  /* Roles (tema claro) */
+  --bg: var(--c-white);
+  --fg: var(--c-black);
+  --muted: rgba(10, 10, 10, 0.62);       /* texto secundario sobre blanco (AA) */
+  --line: rgba(10, 10, 10, 0.12);        /* bordes de 1px */
+  --line-strong: rgba(10, 10, 10, 0.28);
+  --accent-soft: rgba(206, 148, 247, 0.35);
 
   /* Tipografía */
   --f-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
-  --fs-mono: 0.75rem;                              /* etiquetas y metadatos */
+  --fs-mono: 0.75rem;
   --fs-body: clamp(1rem, 0.94rem + 0.3vw, 1.2rem);
   --fs-lead: clamp(1.25rem, 1rem + 1.2vw, 2.1rem);
   --fs-h3: clamp(1.6rem, 1.1rem + 2.4vw, 3.6rem);
   --fs-h2: clamp(2.6rem, 1.2rem + 7vw, 9.5rem);
-  --fs-hero: clamp(3.4rem, 0.4rem + 11.2vw, 18rem);
 
   /* Espacio */
   --gutter: clamp(1rem, 0.6rem + 1.6vw, 2.25rem);
   --col-gap: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
-  --section: clamp(6rem, 4rem + 10vw, 14rem);
+  --section: clamp(6rem, 4rem + 9vw, 12rem);
   --nav-h: 4.25rem;
 
   /* Movimiento */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);       /* ≈ expo.out */
   --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
-  --t-fast: 0.35s;
-  --t-med: 0.8s;
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
 }

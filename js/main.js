@@ -21,6 +21,9 @@
   }
   clock();
 
+  // Ondas de fondo: no dependen de GSAP
+  window.initWaves && window.initWaves();
+
   /* ---------- Respaldo: si las librerías no cargan, el sitio sigue funcionando ---------- */
   if (!window.gsap || !window.ScrollTrigger) {
     $$(".preloader, .curtain").forEach((el) => el.remove());
@@ -48,6 +51,7 @@
     else target.scrollIntoView({ behavior: immediate || reduce ? "auto" : "smooth" });
   };
 
+  ANIM.rollLinks();
   basicUI(scrollToTarget);
 
   /* ---------- Navegación: se oculta al bajar y reaparece al subir ---------- */
@@ -102,6 +106,8 @@
     ANIM.rowReveals(reduce);
     ANIM.magnetic(reduce);
     ANIM.contactPanel(reduce);
+    ANIM.scramble(reduce);
+    ANIM.waveTitles(reduce);
     ScrollTrigger.refresh();
   }
 
@@ -112,6 +118,10 @@
     fontsReady.then(() => {
       ANIM.marquee(reduce);
       ANIM.workPreview(reduce);
+      ANIM.rotator(reduce);
+      ANIM.traits(reduce);
+      ANIM.portrait(reduce);
+      ANIM.programs(reduce);
       ANIM.heroScroll(reduce);
       startScrollAnimations();
 

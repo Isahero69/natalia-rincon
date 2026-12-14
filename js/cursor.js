@@ -11,8 +11,9 @@ window.initCursor = function initCursor() {
 
   document.documentElement.classList.add("has-cursor");
   const label = el.querySelector(".cursor__label");
-  const xTo = gsap.quickTo(el, "x", { duration: 0.45, ease: "power3.out" });
-  const yTo = gsap.quickTo(el, "y", { duration: 0.45, ease: "power3.out" });
+  // Respuesta rápida: el punto casi no se queda atrás del puntero
+  const xTo = gsap.quickTo(el, "x", { duration: 0.12, ease: "power3.out" });
+  const yTo = gsap.quickTo(el, "y", { duration: 0.12, ease: "power3.out" });
   gsap.set(el, { xPercent: -50, yPercent: -50 });
 
   let shown = false;
