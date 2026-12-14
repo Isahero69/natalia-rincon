@@ -108,6 +108,7 @@
     ANIM.contactPanel(reduce);
     ANIM.scramble(reduce);
     ANIM.waveTitles(reduce);
+    if (ANIM.designTitles) ANIM.designTitles(reduce);
     ScrollTrigger.refresh();
   }
 
@@ -129,7 +130,7 @@
       // Ancla al llegar desde otra página (p. ej. index.html#trabajo)
       if (location.hash && $(location.hash)) scrollToTarget($(location.hash), true);
 
-      const intro = () => ANIM.heroIntro(reduce);
+      const intro = () => { ANIM.heroIntro(reduce); if (ANIM.portfolioLife) ANIM.portfolioLife(reduce); };
       if (reduce || fromTransition) {
         $(".preloader") && $(".preloader").remove();
         ANIM.curtainIn(reduce);

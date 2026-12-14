@@ -291,6 +291,246 @@ window.ANIM = (function () {
     });
   }
 
+
+  /* ---------- Títulos que se "diseñan": selección, cinta, lápiz y esfero ---------- */
+  // Herramientas dibujadas en SVG (negro, blanco y lila de la paleta)
+  const TOOL_SVG = {
+    // Puntero de mouse: la punta está en la esquina superior izquierda
+    mouse: '<svg viewBox="0 0 32 40"><path d="M3 2 L3 31 L10.5 24 L15.5 36 L21 33.5 L16 22 L26 22 Z" fill="#fff" stroke="#0a0a0a" stroke-width="2.6" stroke-linejoin="round"/></svg>',
+    // Lápiz: la punta está en la esquina inferior izquierda
+    pencil: '<svg viewBox="0 0 64 64"><g stroke="#0a0a0a" stroke-width="2.6" stroke-linejoin="round">' +
+      '<path d="M44 6 L58 20 L22 56 L8 42 Z" fill="#ce94f7"/><path d="M44 6 L58 20 L52 26 L38 12 Z" fill="#fff"/>' +
+      '<path d="M8 42 L22 56 L3 61 Z" fill="#fff"/><path d="M3 61 L6.5 50.5 L13.5 57.5 Z" fill="#0a0a0a"/></g></svg>',
+    // Esfero: cuerpo negro, punta inferior izquierda
+    pen: '<svg viewBox="0 0 64 64"><g stroke="#0a0a0a" stroke-width="2.6" stroke-linejoin="round">' +
+      '<path d="M46 4 L60 18 L24 54 L10 40 Z" fill="#0a0a0a"/><path d="M50 8 L56 14" stroke="#ce94f7" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M10 40 L24 54 L14 58 L6 50 Z" fill="#fff"/><path d="M6 50 L14 58 L3 61 Z" fill="#ce94f7"/></g></svg>',
+  };
+  const STAR = "M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1 Z";
+
+  function designTitles(reduce) {
+    $$("[data-design]").forEach((h) => {
+      if (h.querySelector(".dz")) return;
+      const dz = document.createElement("span");
+      dz.className = "dz";
+      dz.setAttribute("aria-hidden", "true");
+      dz.innerHTML =
+        // cinta con las puntas cortadas en "V"
+        '<svg class="dz__ribbon" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 10 L1000 0 L972 50 L1000 100 L0 90 L28 50 Z"/></svg>' +
+        // trazo del lápiz
+        '<svg class="dz__ink" viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M6 38 C 140 14, 280 52, 450 30 S 760 10, 994 34"/></svg>' +
+        // caja de selección con sus 8 manijas y la etiqueta del programa de diseño
+        '<span class="dz__sel">' + ["tl", "tc", "tr", "ml", "mr", "bl", "bc", "br"].map((k) => '<i class="dz__h dz__h--' + k + '"></i>').join("") +
+        '<span class="dz__tag">' + h.id.replace("t-", "") + '.ai · 800</span></span>' +
+        // destellos que dibuja el esfero
+        [0, 1, 2].map((k) => '<svg class="dz__spark dz__spark--' + k + '" viewBox="0 0 24 24"><path d="' + STAR + '"/></svg>').join("") +
+        '<span class="dz__tool dz__tool--mouse">' + TOOL_SVG.mouse + "</span>" +
+        '<span class="dz__tool dz__tool--pencil">' + TOOL_SVG.pencil + "</span>" +
+        '<span class="dz__tool dz__tool--pen">' + TOOL_SVG.pen + "</span>";
+      h.prepend(dz);
+
+      const ribbon = $(".dz__ribbon", dz), inkPath = $(".dz__ink path", dz), ink = $(".dz__ink", dz);
+      const sel = $(".dz__sel", dz), handles = $$(".dz__h", dz), tag = $(".dz__tag", dz);
+      const sparks = $$(".dz__spark", dz), sparkPaths = $$(".dz__spark path", dz);
+      const mouse = $(".dz__tool--mouse", dz), pencil = $(".dz__tool--pencil", dz), pen = $(".dz__tool--pen", dz);
+      const inkLen = inkPath.getTotalLength();
+      gsap.set(inkPath, { strokeDasharray: inkLen });
+      sparkPaths.forEach((p) => gsap.set(p, { strokeDasharray: p.getTotalLength() }));
+
+      // Estado final (también es el de movimiento reducido): cinta, subrayado y destellos
+      if (reduce) {
+        gsap.set(inkPath, { strokeDashoffset: 0 });
+        gsap.set([sel, mouse, pencil, pen], { autoAlpha: 0 });
+        return;
+      }
+
+      // Posiciones en píxeles relativas al título (se recalculan en cada animación)
+      const box = () => dz.getBoundingClientRect();
+      const at = (fx, fy) => { const b = box(); return { x: b.width * fx, y: b.height * fy }; };
+      const inkPoint = (prog) => {
+        const b = box(), r = ink.getBoundingClientRect();
+        const pt = inkPath.getPointAtLength(inkLen * prog);
+        return { x: r.left - b.left + (pt.x / 1000) * r.width, y: r.top - b.top + (pt.y / 60) * r.height };
+      };
+      const sparkPoint = (el) => { const b = box(), r = el.getBoundingClientRect(); return { x: r.left - b.left + r.width * 0.5, y: r.top - b.top + r.height * 0.5 }; };
+
+      gsap.set([mouse, pencil, pen], { autoAlpha: 0 });
+      gsap.set(sel, { autoAlpha: 0 });
+      gsap.set(ribbon, { clipPath: "inset(0% 100% 0% 0%)", rotation: -7 });
+      gsap.set(inkPath, { strokeDashoffset: inkLen });
+      sparkPaths.forEach((p) => gsap.set(p, { strokeDashoffset: p.getTotalLength(), fillOpacity: 0 }));
+      gsap.set(sparks, { scale: 0.4, transformOrigin: "50% 50%" });
+
+      const pencilFollow = { p: 0 };
+      const movePencil = () => { const q = inkPoint(pencilFollow.p); gsap.set(pencil, { x: q.x, y: q.y }); };
+
+      function build() {
+        const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } });
+        const start = at(1.15, 1.6), a = at(-0.015, -0.04), z = at(1.015, 1.12);
+
+        // 1) El mouse entra, arrastra una selección sobre el título y suelta
+        tl.set(mouse, { x: start.x, y: start.y, rotation: 0, scale: 1 })
+          .to(mouse, { autoAlpha: 1, duration: 0.2 }, 0)
+          .to(mouse, { x: a.x, y: a.y, duration: 0.75, ease: "power3.out" }, 0)
+          .to(mouse, { scale: 0.82, duration: 0.1 }, 0.75)                                        // clic
+          .set(sel, { autoAlpha: 1, clipPath: "inset(0% 100% 100% 0%)" }, 0.8)
+          .set(handles, { scale: 0 }, 0.8)
+          .set(tag, { autoAlpha: 0, y: 6 }, 0.8)
+          .to(mouse, { x: z.x, y: z.y, duration: 0.7 }, 0.82)
+          .to(sel, { clipPath: "inset(0% -2% -2% 0%)", duration: 0.7 }, 0.82)
+          .to(mouse, { scale: 1, duration: 0.12 }, 1.52)                                           // suelta
+          .to(handles, { scale: 1, duration: 0.35, ease: "back.out(3)", stagger: 0.03 }, 1.5)
+          .to(tag, { autoAlpha: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 1.55)
+          .to(mouse, { x: z.x + 60, y: z.y + 70, autoAlpha: 0, duration: 0.5, ease: "power2.in" }, 1.75)
+
+        // 2) La cinta se "pega" detrás del texto, de izquierda a derecha, y se asienta
+          .to(ribbon, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.inOut" }, 1.8)
+          .to(ribbon, { rotation: -1.6, duration: 1.2, ease: "elastic.out(1, 0.45)" }, 2.25)
+
+        // 3) El lápiz entra y subraya siguiendo la curva
+          .add(() => { pencilFollow.p = 0; movePencil(); }, 2.2)
+          .fromTo(pencil, { autoAlpha: 0, rotation: -18 }, { autoAlpha: 1, rotation: 0, duration: 0.25 }, 2.2)
+          .to(pencilFollow, { p: 1, duration: 1.05, ease: "power1.inOut", onUpdate: movePencil }, 2.4)
+          .to(inkPath, { strokeDashoffset: 0, duration: 1.05, ease: "power1.inOut" }, 2.4)
+          .to(pencil, { rotation: 8, duration: 0.15, yoyo: true, repeat: 5, ease: "sine.inOut" }, 2.45)  // vaivén de la mano
+          .to(pencil, { autoAlpha: 0, y: "-=60", x: "+=40", duration: 0.45, ease: "power2.in" }, 3.5)
+
+        // 4) La selección se apaga: el diseño quedó listo
+          .to(sel, { autoAlpha: 0, duration: 0.4 }, 3.55);
+
+        // 5) El esfero dibuja tres destellos
+        let t = 3.55;
+        sparks.forEach((s, k) => {
+          const path = sparkPaths[k];
+          tl.add(() => { const q = sparkPoint(s); gsap.set(pen, { x: q.x - 4, y: q.y + 6 }); }, t)
+            .to(pen, { autoAlpha: 1, duration: 0.15 }, t)
+            .to(pen, { x: "+=10", y: "-=12", rotation: -10, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut" }, t + 0.05)
+            .to(path, { strokeDashoffset: 0, duration: 0.4, ease: "power1.inOut" }, t + 0.05)
+            .to(s, { scale: 1, duration: 0.5, ease: "back.out(3)" }, t + 0.25)
+            .to(path, { fillOpacity: 1, duration: 0.25 }, t + 0.4);
+          t += 0.42;
+        });
+        tl.to(pen, { autoAlpha: 0, y: "-=50", x: "+=30", duration: 0.4, ease: "power2.in" }, t);
+        return tl;
+      }
+
+      let tl = null, busy = false;
+      const play = () => {
+        if (busy) return; busy = true;
+        if (tl) tl.kill();
+        gsap.set(sel, { autoAlpha: 0 });
+        tl = build().eventCallback("onComplete", () => { busy = false; startIdle(); });
+      };
+      // Después de diseñarse: la cinta ondea y los destellos titilan
+      let idle = null;
+      const startIdle = () => {
+        if (idle) return;
+        idle = gsap.timeline({ repeat: -1, yoyo: true, defaults: { ease: "sine.inOut", duration: 2.2 } })
+          .to(ribbon, { rotation: -0.6, y: -2, skewX: -2 }, 0)
+          .to(sparks, { rotation: (k) => (k % 2 ? 25 : -25), scale: (k) => (k === 1 ? 0.7 : 1.2), stagger: 0.4 }, 0);
+        ScrollTrigger.create({ trigger: h, start: "top bottom", end: "bottom top", onToggle: (st) => (st.isActive ? idle.resume() : idle.pause()) });
+      };
+
+      ScrollTrigger.create({ trigger: h, start: "top 82%", once: true, onEnter: () => gsap.delayedCall(0.35, play) });
+      // Al pasar el mouse: el lápiz vuelve a repasar el subrayado
+      h.addEventListener("pointerenter", () => {
+        if (busy || !idle) return; busy = true;
+        pencilFollow.p = 0; movePencil();
+        gsap.timeline({ onComplete: () => (busy = false) })
+          .set(inkPath, { strokeDashoffset: inkLen })
+          .fromTo(pencil, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 })
+          .to(pencilFollow, { p: 1, duration: 0.7, ease: "power1.inOut", onUpdate: movePencil }, 0.1)
+          .to(inkPath, { strokeDashoffset: 0, duration: 0.7, ease: "power1.inOut" }, 0.1)
+          .to(sparks, { scale: 1.5, rotation: "+=90", duration: 0.3, ease: "back.out(3)", yoyo: true, repeat: 1, stagger: 0.06 }, 0.2)
+          .to(pencil, { autoAlpha: 0, y: "-=40", duration: 0.3 }, 0.85);
+      });
+    });
+  }
+
+
+  /* ---------- "PORTAFOLIO" se diseña a sí mismo (ciclo continuo) ----------
+     Guías de tipografía, un mouse que selecciona letras, las rellena de lila,
+     ajusta su inclinación y al final "renderiza" la palabra completa. */
+  function portfolioLife(reduce) {
+    const line = $(".hero__line--outline");
+    const word = line && $("[data-split='chars']", line);
+    if (!word || reduce) return;
+    const chars = splitChars(word);
+    if (!chars.length) return;
+
+    const pz = document.createElement("span");
+    pz.className = "pz";
+    pz.setAttribute("aria-hidden", "true");
+    pz.innerHTML =
+      '<i class="pz__guide pz__guide--cap"><b>cap height</b></i>' +
+      '<i class="pz__guide pz__guide--base"><b>baseline</b></i>' +
+      '<i class="pz__vguide"></i>' +
+      '<span class="pz__sel">' + ["tl", "tr", "bl", "br"].map((k) => '<i class="dz__h dz__h--' + k + '"></i>').join("") +
+      '<span class="pz__tag"></span></span>' +
+      '<span class="pz__mouse">' + TOOL_SVG.mouse + "</span>";
+    line.appendChild(pz);
+    const capG = $(".pz__guide--cap", pz), baseG = $(".pz__guide--base", pz), vG = $(".pz__vguide", pz);
+    const sel = $(".pz__sel", pz), tag = $(".pz__tag", pz), mouse = $(".pz__mouse", pz);
+    gsap.set([capG, baseG], { scaleX: 0, autoAlpha: 0 });
+    gsap.set([vG, sel, mouse], { autoAlpha: 0 });
+
+    // Medidas relativas a la línea (se recalculan en cada ciclo por si cambia el tamaño)
+    const rel = (el) => {
+      const L = line.getBoundingClientRect(), r = el.getBoundingClientRect();
+      return { x: r.left - L.left, y: r.top - L.top, w: r.width, h: r.height };
+    };
+    let visible = true;
+    ScrollTrigger.create({ trigger: ".hero", start: "top bottom", end: "bottom top", onToggle: (st) => (visible = st.isActive) });
+
+    const fills = ["#ce94f7", "#0a0a0a", "#ce94f7"];
+    function cycle() {
+      if (!visible || document.hidden) { gsap.delayedCall(1.5, cycle); return; }
+      const first = rel(chars[0]), last = rel(chars[chars.length - 1]);
+      const left = first.x, right = last.x + last.w, h = first.h;
+      // Guías: altura de mayúsculas y línea base (proporciones de Inter Tight)
+      const capY = first.y + h * 0.1, baseY = first.y + h * 0.9;
+      gsap.set(capG, { x: left - h * 0.12, y: capY, width: right - left + h * 0.24 });
+      gsap.set(baseG, { x: left - h * 0.12, y: baseY, width: right - left + h * 0.24 });
+
+      // Tres letras al azar, en orden de lectura
+      const picks = gsap.utils.shuffle(chars.map((_, k) => k)).slice(0, 3).sort((a, b) => a - b);
+      const tl = gsap.timeline({ onComplete: () => gsap.delayedCall(2.2, cycle) });
+      tl.to([capG, baseG], { scaleX: 1, autoAlpha: 1, duration: 0.7, ease: "power3.inOut", stagger: 0.12 }, 0);
+
+      // El mouse entra desde abajo a la derecha
+      const m0 = { x: right + h * 0.3, y: baseY + h * 0.5 };
+      tl.set(mouse, { x: m0.x, y: m0.y, scale: 1 }, 0)
+        .to(mouse, { autoAlpha: 1, duration: 0.2 }, 0.3);
+
+      let t = 0.45;
+      picks.forEach((k, n) => {
+        const ch = chars[k];
+        const r = rel(ch);
+        const box = { x: r.x - h * 0.03, y: capY - h * 0.05, w: r.w + h * 0.06, h: baseY - capY + h * 0.1 };
+        const fill = fills[n % fills.length];
+        tl.to(mouse, { x: box.x + box.w * 0.6, y: box.y + box.h * 0.55, duration: 0.6, ease: "power3.inOut" }, t)
+          .to(mouse, { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1 }, t + 0.6)                     // clic
+          .add(() => { tag.textContent = '"' + ch.textContent + '" · inter tight 800'; }, t + 0.62)
+          .to(sel, { autoAlpha: 1, x: box.x, y: box.y, width: box.w, height: box.h, duration: n ? 0.35 : 0.01, ease: "power2.out" }, t + 0.62)
+          .to(vG, { autoAlpha: 1, x: r.x + r.w / 2, y: capY - h * 0.15, height: baseY - capY + h * 0.3, duration: 0.3 }, t + 0.62)
+          // la letra se "edita": se rellena, se inclina y rebota
+          .to(ch, { color: fill, duration: 0.35, ease: "power1.out" }, t + 0.7)
+          .to(ch, { scale: 1.12, rotation: n % 2 ? 6 : -6, duration: 0.25, ease: "power2.out" }, t + 0.7)
+          .to(ch, { scale: 1, rotation: 0, duration: 0.8, ease: "elastic.out(1, 0.4)" }, t + 0.95);
+        t += 1.25;
+      });
+
+      // Se suelta la selección y la palabra entera se "renderiza" de izquierda a derecha
+      tl.to([sel, vG], { autoAlpha: 0, duration: 0.3 }, t)
+        .to(mouse, { x: right + h * 0.2, y: first.y - h * 0.3, autoAlpha: 0, duration: 0.6, ease: "power2.in" }, t)
+        .to(chars, { color: "#ce94f7", duration: 0.25, stagger: 0.05 }, t + 0.3)
+        .to(chars, { color: "rgba(206, 148, 247, 0)", duration: 0.5, stagger: 0.05 }, t + 0.3 + 0.25 + chars.length * 0.05)
+        .to([capG, baseG], { scaleX: 0, autoAlpha: 0, transformOrigin: "100% 50%", duration: 0.6, ease: "power3.in", stagger: 0.1 }, t + 0.6)
+        .set([capG, baseG], { transformOrigin: "0% 50%" });
+    }
+    gsap.delayedCall(2.4, cycle);
+  }
+
   /* ---------- 9. Botones magnéticos ---------- */
   function magnetic(reduce) {
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -639,7 +879,7 @@ window.ANIM = (function () {
   }
 
   return {
-    rotator, wavyQuote, scramble, rollLinks, waveTitles, traits, portrait, programs,
+    rotator, wavyQuote, scramble, rollLinks, waveTitles, designTitles, portfolioLife, traits, portrait, programs,
     splitChars, splitLines, preloader, heroPrepare, heroIntro, heroScroll,
     textReveals, imageReveals, rowReveals, workPreview, marquee, contactPanel,
     magnetic, curtainIn, curtainOut,
