@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>proyecto — Laura Natalia Rincón Sarmiento</title>
+  <meta name="description" content="Proyecto de Laura Natalia Rincón Sarmiento, diseñadora gráfica.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Laura Natalia Rincón Sarmiento — proyecto">
+  <meta property="og:image" content="https://isahero69.github.io/portafolio-laura-rincon/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/main.css">
+
+  <script>
+    // Marca JS activo y, si venimos de una transición, mantiene el telón cerrado desde el primer pintado
+    document.documentElement.classList.replace('no-js', 'js');
+    try { if (sessionStorage.getItem('lr-transition') === '1') document.documentElement.classList.add('is-transitioning'); } catch (e) {}
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <script defer src="./js/data.js"></script>
+  <script defer src="./js/render.js"></script>
+  <script defer src="./js/cursor.js"></script>
+  <script defer src="./js/animations.js"></script>
+  <script defer src="./js/main.js"></script>
+</head>
+<body data-page="project">
+  <a class="skip" href="#contenido">saltar al contenido</a>
+
+  <div class="curtain is-covering" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__label mono"></span></div>
+
+  <header class="nav">
+    <a class="nav__brand" href="./index.html" data-transition>laura rincón</a>
+    <span class="nav__clock mono" aria-label="hora local"><span data-city></span> <time data-clock>--:--</time></span>
+    <nav class="nav__links" aria-label="principal">
+      <a href="./index.html#trabajo" data-transition><span>← índice</span></a>
+      <a href="./index.html#contacto" data-transition><span>contacto</span></a>
+    </nav>
+  </header>
+
+  <main id="contenido" class="project" data-project>
+    <!-- Se llena desde js/data.js según ?id= -->
+    <noscript><p class="project__noscript">activa javascript para ver este proyecto. <a href="./index.html">volver al índice</a></p></noscript>
+  </main>
+
+  <footer class="footer">
+    <span class="mono">© <span data-year>2026</span> — fin.</span>
+    <a class="mono hide-sm" href="./index.html" data-transition>← volver al índice</a>
+    <button class="footer__top mono" data-to-top>volver arriba <span aria-hidden="true">↑</span></button>
+  </footer>
+</body>
+</html>

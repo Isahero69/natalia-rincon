@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — nada aquí</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@400&display=swap">
+  <style>
+    /* 404 autocontenida: en GitHub Pages puede servirse desde cualquier ruta */
+    html, body { margin: 0; height: 100%; background: #0a0a0a; color: #fff; }
+    body { display: grid; grid-template-rows: auto 1fr auto; padding: clamp(1rem, 2vw, 2.25rem); box-sizing: border-box;
+           font-family: "Inter Tight", Arial, sans-serif; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: .75rem; color: #b0b0b0; text-transform: lowercase; }
+    header, footer { display: flex; justify-content: space-between; gap: 1rem; }
+    h1 { align-self: end; margin: 0; font-weight: 800; letter-spacing: -.06em; line-height: .8;
+         font-size: clamp(7rem, 34vw, 32rem); }
+    p { margin: 1.5rem 0 3rem; font-size: clamp(1.1rem, 2vw, 1.6rem); max-width: 28ch; }
+    a { color: #fff; text-decoration: underline; text-decoration-color: #ce94f7; text-underline-offset: .25em; }
+    a:focus-visible { outline: 1px solid #ce94f7; outline-offset: 4px; }
+    ::selection { background: #ce94f7; color: #0a0a0a; }
+  </style>
+</head>
+<body>
+  <header><span class="mono">laura rincón</span><span class="mono">error — 404</span></header>
+  <main>
+    <h1>404</h1>
+    <p>esta página no existe. tampoco hace falta. <a href="/">volver al inicio</a></p>
+  </main>
+  <footer><span class="mono">nada es permanente.</span><span class="mono">fin.</span></footer>
+  <script>
+    // En GitHub Pages de proyecto, "/" apunta al dominio raíz: corregimos el enlace al repositorio.
+    (function () {
+      var seg = location.pathname.split('/').filter(Boolean);
+      if (location.hostname.endsWith('github.io') && seg.length) {
+        document.querySelector('main a').href = '/' + seg[0] + '/';
+      }
+    })();
+  </script>
+</body>
+</html>

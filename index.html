@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laura Natalia Rincón Sarmiento — diseñadora gráfica</title>
+  <meta name="description" content="Portafolio de Laura Natalia Rincón Sarmiento, diseñadora gráfica: identidad corporativa, publicidad P.O.P., redes sociales, Meta Ads y diseño web.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Laura Natalia Rincón Sarmiento — diseñadora gráfica">
+  <meta property="og:description" content="nada es permanente. el diseño tampoco. identidad, p.o.p., redes sociales y web.">
+  <meta property="og:image" content="https://isahero69.github.io/portafolio-laura-rincon/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/main.css">
+
+  <script>
+    // Marca JS activo y, si venimos de una transición, mantiene el telón cerrado desde el primer pintado
+    document.documentElement.classList.replace('no-js', 'js');
+    try { if (sessionStorage.getItem('lr-transition') === '1') document.documentElement.classList.add('is-transitioning'); } catch (e) {}
+  </script>
+
+  <!-- Librerías (versiones fijadas) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <script defer src="./js/data.js"></script>
+  <script defer src="./js/render.js"></script>
+  <script defer src="./js/cursor.js"></script>
+  <script defer src="./js/animations.js"></script>
+  <script defer src="./js/main.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip" href="#contenido">saltar al contenido</a>
+
+  <!-- Preloader: contador 000 → 100 -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__top mono">
+      <span>laura rincón</span>
+      <span>portafolio — 2026</span>
+    </div>
+    <div class="preloader__count mono"><span class="preloader__num">000</span></div>
+    <div class="preloader__bar"><span></span></div>
+  </div>
+
+  <!-- Telón para transiciones entre páginas -->
+  <div class="curtain" aria-hidden="true"></div>
+
+  <!-- Retícula de 12 columnas y grano -->
+  <div class="grid-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Cursor -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label mono"></span></div>
+
+  <!-- Navegación -->
+  <header class="nav">
+    <a class="nav__brand" href="#top" data-scroll>laura rincón</a>
+    <span class="nav__clock mono" aria-label="hora local"><span data-city></span> <time data-clock>--:--</time></span>
+    <nav class="nav__links" aria-label="principal">
+      <a href="#trabajo" data-scroll><span>trabajo</span></a>
+      <a href="#sobre-mi" data-scroll><span>sobre mí</span></a>
+      <a href="#experiencia" data-scroll><span>experiencia</span></a>
+      <a href="#contacto" data-scroll><span>contacto</span></a>
+    </nav>
+    <button class="nav__toggle mono" aria-expanded="false" aria-controls="menu-movil">menú</button>
+  </header>
+
+  <!-- Menú móvil -->
+  <div class="menu" id="menu-movil" hidden>
+    <nav aria-label="móvil">
+      <a href="#trabajo" data-scroll><span class="mono">01</span>trabajo</a>
+      <a href="#sobre-mi" data-scroll><span class="mono">02</span>sobre mí</a>
+      <a href="#experiencia" data-scroll><span class="mono">03</span>experiencia</a>
+      <a href="#contacto" data-scroll><span class="mono">04</span>contacto</a>
+    </nav>
+  </div>
+
+  <main id="contenido">
+    <!-- ======================= HERO ======================= -->
+    <section class="hero" id="top">
+      <div class="hero__meta mono">
+        <span data-hero-meta>(portafolio 2026)</span>
+        <span data-hero-meta>diseñadora gráfica</span>
+        <span data-hero-meta class="hide-sm" data-city>bogotá, co</span>
+      </div>
+
+      <h1 class="hero__title" aria-label="Laura Natalia Rincón Sarmiento">
+        <span class="hero__line" data-hero-line><span data-split="chars">laura natalia</span></span>
+        <span class="hero__line hero__line--right" data-hero-line><span data-split="chars">rincón sarmiento</span></span>
+      </h1>
+
+      <div class="hero__foot">
+        <p class="hero__role" data-hero-meta>
+          <span class="dot" aria-hidden="true"></span>diseñadora gráfica — identidad, p.o.p., contenido digital y web.
+        </p>
+        <p class="hero__quote mono" data-hero-meta>nada es permanente.<br>el diseño tampoco.</p>
+        <a class="hero__scroll mono" href="#trabajo" data-scroll data-hero-meta>(scroll) <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <!-- ======================= TRABAJO ======================= -->
+    <section class="work" id="trabajo" aria-labelledby="t-trabajo">
+      <header class="sec-head">
+        <span class="mono sec-head__idx">(01)</span>
+        <h2 class="sec-head__title" id="t-trabajo"><span data-split="lines">trabajo seleccionado</span></h2>
+        <span class="mono sec-head__count">índice — <span data-work-count>00</span></span>
+      </header>
+
+      <div class="work__labels mono" aria-hidden="true">
+        <span>nº</span><span>proyecto</span><span class="hide-sm">categoría</span><span>año</span>
+      </div>
+      <ol class="work__list" data-work-list>
+        <!-- Se llena desde js/data.js -->
+      </ol>
+
+      <!-- Vista previa flotante que sigue al cursor -->
+      <div class="preview" aria-hidden="true"><div class="preview__inner" data-preview></div></div>
+    </section>
+
+    <!-- ======================= SOBRE MÍ ======================= -->
+    <section class="about" id="sobre-mi" aria-labelledby="t-sobre">
+      <header class="sec-head">
+        <span class="mono sec-head__idx">(02)</span>
+        <h2 class="sec-head__title" id="t-sobre"><span data-split="lines">sobre mí</span></h2>
+      </header>
+
+      <div class="about__grid">
+        <figure class="about__photo" data-reveal-img>
+          <div class="about__photo-mask">
+            <div class="about__photo-inner" data-parallax>
+              <img src="./assets/img/laura.jpg" width="864" height="1140" alt="Retrato de Laura Natalia Rincón Sarmiento" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption class="mono">laura natalia rincón sarmiento — <span data-city>bogotá, co</span></figcaption>
+        </figure>
+
+        <div class="about__text">
+          <!-- TODO: dato real — bio redactada a partir de las áreas de experiencia -->
+          <p class="about__lead" data-split="lines">diseño para que las marcas se entiendan sin tener que explicarse. identidad, punto de venta, redes y web: un mismo sistema, en cualquier formato.</p>
+          <p class="about__body" data-split="lines">trabajo entre lo estratégico y lo práctico. desde el logotipo y el manual de marca hasta el pendón en el punto de venta, la parrilla de contenido y el anuncio pautado. menos ruido, más intención.</p>
+
+          <div class="about__cols">
+            <div>
+              <h3 class="mono label">disciplinas</h3>
+              <ul class="taglist" data-reveal-list>
+                <li>identidad visual</li><li>branding</li><li>publicidad p.o.p.</li><li>redes sociales</li><li>meta ads</li><li>diseño web</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="mono label">herramientas</h3>
+              <ul class="taglist" data-tools data-reveal-list></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= EXPERIENCIA ======================= -->
+    <section class="exp" id="experiencia" aria-labelledby="t-exp">
+      <header class="sec-head">
+        <span class="mono sec-head__idx">(03)</span>
+        <h2 class="sec-head__title" id="t-exp"><span data-split="lines">experiencia profesional</span></h2>
+      </header>
+      <ol class="exp__list" data-exp-list>
+        <!-- Se llena desde js/data.js -->
+      </ol>
+    </section>
+
+    <!-- ======================= MARQUEE ======================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" data-marquee>
+        <span>identidad visual — branding — publicidad p.o.p. — redes sociales — meta ads — diseño web — dirección de arte — tipografía —&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ======================= CONTACTO (invertida) ======================= -->
+    <section class="contact" id="contacto" aria-labelledby="t-contacto">
+      <div class="contact__top mono">
+        <span>(04)</span>
+        <span>contacto</span>
+        <span class="hide-sm">disponible para proyectos — 2026</span>
+      </div>
+
+      <h2 class="contact__title" id="t-contacto"><span data-split="lines">¿hablamos?</span></h2>
+
+      <a class="contact__mail" data-email href="mailto:hola@ejemplo.com" data-cursor="escribir">
+        <span class="contact__mail-text" data-email-text>hola@ejemplo.com</span>
+        <span class="contact__mail-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <div class="contact__foot">
+        <ul class="contact__social" data-social>
+          <!-- Se llena desde js/data.js -->
+        </ul>
+        <a class="btn-cv magnetic" data-cv href="./assets/cv/CV_Laura_Rincon.pdf" download>
+          <span class="magnetic__inner">descargar cv <span aria-hidden="true">↓</span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="mono">© <span data-year>2026</span> — fin.</span>
+    <span class="mono hide-sm">hecho con intención, sin adornos.</span>
+    <button class="footer__top mono" data-to-top>volver arriba <span aria-hidden="true">↑</span></button>
+  </footer>
+</body>
+</html>
